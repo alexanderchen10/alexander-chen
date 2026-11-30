@@ -1,7 +1,7 @@
 import { workProjects } from './data.js';
+import { PROJECT_CATALOGUE_ROUTE, WORK_EXPERIENCE_ROUTE } from './portfolioCatalogue.js';
 
 export const ORIGIN = 'https://alexanderchenworks.com';
-export const PROJECT_CATALOGUE_ROUTE = 'project-log';
 export const HOME_SECTIONS = [
   ['.home-hero, .draft-hero', 'hero', 'Introduction'],
   ['#home-collaborators', 'collaborators', 'Collaborators'],
@@ -15,7 +15,8 @@ export const HOME_SECTIONS = [
 export const routes = [];
 const add = (route, name, type, extra = {}) => routes.push({ route, page_path: route ? `/${route}` : '/', page_name: name, page_title: `${name} | Alexander Chen`, page_type: type, ...extra });
 add('', 'Home', 'home');
-add(PROJECT_CATALOGUE_ROUTE, 'Project & Documentation Log', 'project_log');
+add(PROJECT_CATALOGUE_ROUTE, 'Projects', 'project_log');
+add(WORK_EXPERIENCE_ROUTE, 'Work Experience', 'work_experience');
 add('about', 'About', 'about');
 add('education', 'Education', 'education');
 add('ao-studio', 'AO Studio', 'studio');

@@ -1,6 +1,7 @@
 import { commitPage, trackPlayground } from "./analytics";
-import { canonicalRoute, normalizeRoute, PROJECT_CATALOGUE_ROUTE } from "./analyticsRoutes";
+import { canonicalRoute, normalizeRoute } from "./analyticsRoutes";
 import { ProjectLogPage } from "./ProjectsPage";
+import { collectionForProject, PROJECT_CATALOGUE_ROUTE, projectLogRecords, WORK_EXPERIENCE_ROUTE } from "./portfolioCatalogue";
 import { WordDropHeading } from "./WordDropHeading";
 import SkillsSelector from "./SkillsSelector";
 import GreetingAvatar from "./GreetingAvatar";
@@ -52,7 +53,7 @@ const detailFromRoute = (route) => {
   return null;
 };
 const pageFromRoute = (route) => {
-  if (route === PROJECT_CATALOGUE_ROUTE || route.startsWith(`${PROJECT_CATALOGUE_ROUTE}/`)) return route;
+  if (route === WORK_EXPERIENCE_ROUTE || route === PROJECT_CATALOGUE_ROUTE || route.startsWith(`${PROJECT_CATALOGUE_ROUTE}/`)) return route;
   if (route === "about") return "about";
   if (route === "education") return "education";
   if (route === "ao-studio") return "ao-studio";
@@ -370,17 +371,19 @@ function AvailabilityBadge() {
 
 const portfolioNavigation = [
   { id: "about", label: "About", links: [{ label: "About Alex", route: "about" }, { label: "Education", route: "education" }] },
-  { id: "experience", label: "Experience", links: [{ label: "Work", route: "experience" }, { label: "Project catalogue", route: PROJECT_CATALOGUE_ROUTE }] },
-  { id: "projects", label: "Projects", links: [{ label: "AO Studios", route: "ao-studio" }, { label: "Utopia Vinyl", route: "project/utopia-vinyl" }] },
+  { id: "experience", label: "Work Experience", route: WORK_EXPERIENCE_ROUTE, links: [{ label: "Full work history", route: "experience" }] },
+  { id: "projects", label: "Projects", route: PROJECT_CATALOGUE_ROUTE, links: [{ label: "AO Studio", route: "ao-studio" }, { label: "Utopia Vinyl", route: "project/utopia-vinyl" }] },
 ];
 
-function PortfolioNavigation({ page, route, homeSection, navigate }) {
+function PortfolioNavigation({ page, route, homeSection, navigate, project }) {
   const nav = useRef(null);
   const [disclosure, setDisclosure] = useState(null);
   const open = disclosure?.route === route ? disclosure.id : null;
   const active = page === "home"
     ? { "home-about": "about", "home-education": "about", experience: "experience", toolkits: "experience", work: "projects" }[homeSection]
-    : portfolioNavigation.find(group => group.links.some(link => link.route === route))?.id || "projects";
+    : project && collectionForProject(project).route === WORK_EXPERIENCE_ROUTE
+      ? "experience"
+      : portfolioNavigation.find(group => group.route === route || group.links.some(link => link.route === route))?.id || "projects";
 
   useEffect(() => {
     if (!open) return undefined;
@@ -396,6 +399,12 @@ function PortfolioNavigation({ page, route, homeSection, navigate }) {
       nav.current?.querySelector(`[aria-controls="portfolio-nav-${open}"]`)?.focus({ preventScroll: true });
     }
     setDisclosure(null);
+  };
+
+  const follow = (event, destination, restoreFocus = false) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    close(restoreFocus);
+    navigate(event, "/", destination);
   };
 
   return (
@@ -414,14 +423,21 @@ function PortfolioNavigation({ page, route, homeSection, navigate }) {
       <ul className="portfolio-nav-groups">
         {portfolioNavigation.map(group => (
           <li key={group.id} className={active === group.id ? "is-active" : undefined}>
+            {group.route && <a
+              className="portfolio-nav-trigger portfolio-nav-primary"
+              href={routeHref(group.route)}
+              aria-current={route === group.route ? "page" : undefined}
+              onClick={event => follow(event, group.route)}
+            >{group.label}</a>}
             <button
               type="button"
-              className="portfolio-nav-trigger"
+              className={group.route ? "portfolio-nav-disclosure" : "portfolio-nav-trigger"}
+              aria-label={group.route ? `${group.label} links` : undefined}
               aria-expanded={open === group.id}
               aria-controls={`portfolio-nav-${group.id}`}
               onClick={() => setDisclosure(open === group.id ? null : { id: group.id, route })}
             >
-              {group.label}<span className="portfolio-nav-chevron" aria-hidden="true" />
+              {!group.route && group.label}<span className="portfolio-nav-chevron" aria-hidden="true" />
             </button>
             <ul className="portfolio-nav-dropdown" id={`portfolio-nav-${group.id}`} hidden={open !== group.id}>
               {group.links.map(link => (
@@ -429,11 +445,7 @@ function PortfolioNavigation({ page, route, homeSection, navigate }) {
                   <a
                     href={routeHref(link.route)}
                     aria-current={route === link.route ? "page" : undefined}
-                    onClick={event => {
-                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                      close(true);
-                      navigate(event, "/", link.route);
-                    }}
+                    onClick={event => follow(event, link.route, true)}
                   >{link.label}</a>
                 </li>
               ))}
@@ -445,15 +457,15 @@ function PortfolioNavigation({ page, route, homeSection, navigate }) {
   );
 }
 
-function Sidebar({ page, route, homeSection, navigate, projectProgress }) {
+function Sidebar({ page, route, homeSection, navigate, projectProgress, project }) {
   return (
     <header className="sidebar global-topbar grouped-topbar">
       <div className="topbar-primary">
         <a className="brand desktop-brand-lockup" aria-label="Alexander Chen portfolio home" href={routeHref()} onClick={event => navigate(event, "/")}>
-          <span className="brand-logo"><BrandMark light={page === "home" || page === "project-log"} /></span>
+          <span className="brand-logo"><BrandMark light={page === "home" || page === PROJECT_CATALOGUE_ROUTE || page === WORK_EXPERIENCE_ROUTE} /></span>
           <span className="desktop-brand-copy"><strong>Alexander Chen</strong></span>
         </a>
-        <PortfolioNavigation page={page} route={route} homeSection={homeSection} navigate={navigate} />
+        <PortfolioNavigation page={page} route={route} homeSection={homeSection} navigate={navigate} project={project} />
         <div className="topbar-actions">
           <AvailabilityBadge />
           <ContactLinks />
@@ -470,8 +482,8 @@ function Sidebar({ page, route, homeSection, navigate, projectProgress }) {
 
 function IcffSidebar({ clock, navigate, project }) {
   const activeSection = useIcffActiveSection();
-  const backRoute = project.parentSlug ? `project/${project.parentSlug}` : "work";
-  const backLabel = project.parentSlug ? "Back to ICFF" : "Back to work";
+  const backRoute = project.parentSlug ? `project/${project.parentSlug}` : "ao-studio";
+  const backLabel = project.parentSlug ? "Back to ICFF" : "Back to AO Studio";
   const scrollToSection = (event, sectionId) => {
     event.preventDefault();
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -504,7 +516,7 @@ function IcffHubSidebar({ clock, navigate, project }) {
   return (
     <aside className="sidebar icff-sidebar">
       <div className="icff-sidebar-main">
-        <a className="icff-sidebar-back" href={routeHref("work")} onClick={(event) => navigate(event, "/", "work")}>Back to work</a>
+        <a className="icff-sidebar-back" href={routeHref("ao-studio")} onClick={(event) => navigate(event, "/", "ao-studio")}>Back to AO Studio</a>
         <nav className="icff-section-nav icff-hub-section-nav" aria-label="ICFF collection navigation">
           <a className={activeSection === "icff-role" ? "active" : ""} href={routeHref(`project/${project.slug}`)} onClick={(event) => scrollToSection(event, "icff-role")}>Role</a>
           <a className={activeSection === "icff-organization" ? "active" : ""} href={routeHref(`project/${project.slug}`)} onClick={(event) => scrollToSection(event, "icff-organization")}>Organization</a>
@@ -2539,6 +2551,7 @@ function StructuredCaseStudyPage({ clock, navigate, project }) {
   const openGlossaryChapter = project.chapters.find((chapter) => chapter.id === openGlossaryId);
   const projectCount = project.chapters.reduce((count, chapter) => count + chapter.projects.length, 0);
   const progressSections = useMemo(() => structuredProgressSectionsFor(project), [project]);
+  const collection = collectionForProject(project);
 
   return (
     <main className={`main-content project-presentation case-study-page structured-case-study-page immersive-project-page structured-case-study-${project.slug}`}>
@@ -2548,9 +2561,9 @@ function StructuredCaseStudyPage({ clock, navigate, project }) {
           title={project.caseStudyTitle || project.organization || project.title}
           eyebrow={project.coverEyebrow || "Selected case study"}
           description={project.description}
-          backHref={routeHref("work")}
-          backLabel="selected work"
-          onBack={(event) => navigate(event, "/", "work")}
+          backHref={routeHref(collection.route)}
+          backLabel={collection.label}
+          onBack={(event) => navigate(event, "/", collection.route)}
           media={<ProjectVisual project={project} />}
           mediaFit={project.bannerFit || "cover"}
           counter={`01 / ${String(progressSections.length).padStart(2, "0")}`}
@@ -2649,7 +2662,7 @@ function StructuredCaseStudyPage({ clock, navigate, project }) {
         </>}
         <nav className="immersive-project-next reveal" aria-label="Continue exploring">
           <span>Continue exploring</span>
-          <a href={routeHref("work")} onClick={(event) => navigate(event, "/", "work")}>Return to selected work <span aria-hidden="true">↗</span></a>
+          <a href={routeHref(collection.route)} onClick={(event) => navigate(event, "/", collection.route)}>Return to {collection.label} <span aria-hidden="true">↗</span></a>
         </nav>
       </article>
       <MobileFooter clock={clock} />
@@ -2676,6 +2689,7 @@ function ProjectDetailHeroItem({ item }) {
 
 function ProjectDetailSidebar({ clock, navigate, detail, route }) {
   const sections = detailSectionsFor(detail.entry);
+  const collection = collectionForProject(detail.project);
   const [activeSection, setActiveSection] = useState(sections[0].id);
 
   useEffect(() => {
@@ -2701,7 +2715,7 @@ function ProjectDetailSidebar({ clock, navigate, detail, route }) {
   return (
     <aside className="sidebar detail-sidebar">
       <div className="detail-sidebar-main">
-        <a className="detail-sidebar-back" href={routeHref("work")} onClick={(event) => navigate(event, "/", "work")}>← &nbsp; Back to work</a>
+        <a className="detail-sidebar-back" href={routeHref(collection.route)} onClick={(event) => navigate(event, "/", collection.route)}>← &nbsp; {collection.label}</a>
         <div className="detail-sidebar-project"><span>{detail.project.title}</span><a href={routeHref(`project/${detail.project.slug}`)} onClick={(event) => navigate(event, "/", `project/${detail.project.slug}`)}>All projects ↗</a></div>
         <nav className="detail-sidebar-nav" aria-label={`${detail.entry.title} sections`}>
           {sections.map((section) => (
@@ -2869,6 +2883,7 @@ function ProjectDocumentLinks({ entry }) {
 
 function ProjectDetailPage({ clock, navigate, detail }) {
   const { project, chapter, entry, index } = detail;
+  const collection = collectionForProject(project);
   const galleryRef = useRef(null);
   const sections = detailSectionsFor(entry);
   const projectRoute = `project/${project.slug}`;
@@ -2893,7 +2908,7 @@ function ProjectDetailPage({ clock, navigate, detail }) {
     <main className={`main-content project-presentation project-detail-page structured-case-study-${project.slug}${entry.mediaPresentation === "instagram-phone" ? " project-detail-editorial" : ""}`}>
       <article className={`project-detail${heroImages.length === 0 ? " project-detail-no-hero" : ""}`}>
         <nav className="project-detail-breadcrumb reveal reveal-fast" aria-label="Breadcrumb">
-          <a href={routeHref("work")} onClick={(event) => navigate(event, "/", "work")}>work</a>
+          <a href={routeHref(collection.route)} onClick={(event) => navigate(event, "/", collection.route)}>{collection.label}</a>
           <span aria-hidden="true">/</span>
           <a href={routeHref(projectRoute)} onClick={(event) => navigate(event, "/", projectRoute)}>{project.title}</a>
           <span aria-hidden="true">/</span>
@@ -3179,13 +3194,14 @@ function CaseStudyPage({ clock, navigate, project }) {
     return <StructuredCaseStudyPage clock={clock} navigate={navigate} project={project} />;
   }
 
-  const backRoute = project.backLink?.route || (project.parentSlug ? `project/${project.parentSlug}` : "work");
-  const backLabel = project.backLink?.label || project.parentTitle || "selected work";
+  const collection = collectionForProject(project);
+  const backRoute = project.backLink?.route || (project.parentSlug ? `project/${project.parentSlug}` : collection.route);
+  const backLabel = project.backLink?.label || project.parentTitle || collection.label;
   const isCampaignIndex = project.caseStudyVariant === "campaign-index";
   const sections = caseStudyProgressSectionsFor(project);
-  const visibleProjects = workProjects.filter((item) => item.showInWork !== false);
+  const visibleProjects = workProjects.filter((item) => item.showInWork !== false && collectionForProject(item).route === collection.route);
   const projectIndex = visibleProjects.findIndex((item) => item.slug === project.slug);
-  const nextProject = projectIndex >= 0 ? visibleProjects[(projectIndex + 1) % visibleProjects.length] : null;
+  const nextProject = projectIndex >= 0 && visibleProjects.length > 1 ? visibleProjects[(projectIndex + 1) % visibleProjects.length] : null;
   const publishedArticle = project.mediaSections?.find((section) => section.article)?.article;
   const outcomeTarget = project.outcomeTarget || "project-impact";
 
@@ -3585,7 +3601,7 @@ function IcffCollectionPage({ clock, navigate, project }) {
     <main className="main-content project-presentation icff-hub-page">
       <article className="icff-hub" aria-labelledby="icff-hub-title">
         <nav className="icff-hub-mobile-nav" aria-label="ICFF collection navigation">
-          <a href={routeHref("work")} onClick={(event) => navigate(event, "/", "work")}>Back to work</a>
+          <a href={routeHref("ao-studio")} onClick={(event) => navigate(event, "/", "ao-studio")}>Back to AO Studio</a>
           <a className={activeSection === "icff-role" ? "active" : ""} href={routeHref(`project/${project.slug}`)} onClick={(event) => scrollToSection(event, "icff-role")}>Role</a>
           <a className={activeSection === "icff-organization" ? "active" : ""} href={routeHref(`project/${project.slug}`)} onClick={(event) => scrollToSection(event, "icff-organization")}>Organization</a>
           <a className={activeSection === "icff-timeline" ? "active" : ""} href={routeHref(`project/${project.slug}`)} onClick={(event) => scrollToSection(event, "icff-timeline")}>Timeline</a>
@@ -3598,9 +3614,9 @@ function IcffCollectionPage({ clock, navigate, project }) {
           title={project.title}
           eyebrow={project.coverEyebrow}
           description={project.description}
-          backHref={routeHref("work")}
-          backLabel="selected work"
-          onBack={(event) => navigate(event, "/", "work")}
+          backHref={routeHref("ao-studio")}
+          backLabel="AO Studio"
+          onBack={(event) => navigate(event, "/", "ao-studio")}
           media={<ProjectVisual project={project} />}
           actions={<a href="#icff-featured-projects" onClick={(event) => scrollToSection(event, "icff-featured-projects")}>Explore the projects <span aria-hidden="true">↓</span></a>}
         />
@@ -3638,8 +3654,8 @@ function IcffCollectionPage({ clock, navigate, project }) {
 function IcffGalleryPage({ clock, navigate, project }) {
   const activeSection = useIcffActiveSection();
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const backRoute = project.parentSlug ? `project/${project.parentSlug}` : "work";
-  const backLabel = project.parentSlug ? "Back to ICFF" : "Back to work";
+  const backRoute = project.parentSlug ? `project/${project.parentSlug}` : "ao-studio";
+  const backLabel = project.parentSlug ? "Back to ICFF" : "Back to AO Studio";
   const portraits = project.gallery.filter((photo) => photo.orientation !== "landscape");
   const landscapes = project.gallery.filter((photo) => photo.orientation === "landscape");
   const selectedPhoto = lightboxIndex === null ? null : project.gallery[lightboxIndex];
@@ -4154,7 +4170,10 @@ export default function App() {
     ? photographySessions.find((album) => page === `playground/photography/${album.id}`)
     : null;
   const isPlayground = page.startsWith("playground");
-  const isStudioWork = Boolean(selectedProject) || ["ao-studio", "about", "education"].includes(page) || page.startsWith("project-log");
+  const isProjectLog = page === PROJECT_CATALOGUE_ROUTE || page.startsWith(`${PROJECT_CATALOGUE_ROUTE}/`);
+  const recordSlug = isProjectLog ? page.split("/")[1] : undefined;
+  const selectedRecord = recordSlug ? projectLogRecords.find(project => project.slug === recordSlug) : undefined;
+  const isStudioWork = Boolean(selectedProject) || ["ao-studio", "about", "education", WORK_EXPERIENCE_ROUTE].includes(page) || isProjectLog;
   const isEditorialPlayground = isPlayground && !["playground/alexs-life", "playground/alexs-life-hifi"].includes(page);
   const isIcffGallery = selectedProject?.slug === "icff-distillery-opening-night-2025";
   const isIcffHub = selectedProject?.slug === "icff-lavazza-inclucity" && selectedProject.caseStudyVariant !== "structured";
@@ -4194,9 +4213,9 @@ export default function App() {
   return (
     <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${isStudioWork ? " studio-work-shell" : ""}${isEditorialPlayground ? " portfolio-playground-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}`}>
       {!isPlayground && !isStudioWork && <><div className="page-fade page-fade-top" /><div className="page-fade page-fade-bottom" /></>}
-      {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} />}
-      {page.startsWith("project-log") ? (
-        <ProjectLogPage key={page} slug={page.split("/")[1]} />
+      {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} project={selectedProject || selectedRecord} />}
+      {isProjectLog || page === WORK_EXPERIENCE_ROUTE ? (
+        <ProjectLogPage key={page} slug={recordSlug} experience={page === WORK_EXPERIENCE_ROUTE} />
       ) : page === "education" ? (
         <EducationPage />
       ) : page === "about" ? (

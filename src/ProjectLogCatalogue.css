@@ -34,6 +34,19 @@
   white-space: nowrap;
 }
 
+.catalogue-heading {
+  padding: clamp(20px, 4vw, 62px) clamp(6px, 2.5vw, 40px) clamp(20px, 3.1vw, 48px);
+}
+
+.catalogue-heading h1 {
+  margin: 0;
+  font-family: var(--studio-title);
+  font-size: clamp(38px, 6.2vw, 96px);
+  font-weight: 500;
+  letter-spacing: -.066em;
+  line-height: 1;
+}
+
 .catalogue-grid,
 .catalogue-band,
 .catalogue-column {
@@ -78,6 +91,14 @@
 
 .catalogue-band-pair > .catalogue-column:first-child {
   --column-weight: 1.55;
+}
+
+.catalogue-band-pair:has([data-project="ao-studio"]) {
+  height: clamp(225px, 28vw, 510px);
+}
+
+.catalogue-band-pair:has([data-project="ao-studio"]) > .catalogue-column:first-child {
+  --column-weight: 1;
 }
 
 .catalogue-tile {
@@ -136,6 +157,18 @@
 .catalogue-tile-framed .catalogue-cover {
   padding: 12px 9% 14%;
   object-fit: contain;
+}
+
+.catalogue-tile[data-project="ao-studio"] {
+  background: #1a1936;
+}
+
+.catalogue-tile[data-project="ao-studio"] .catalogue-cover {
+  padding: 0 15% 12%;
+}
+
+.catalogue-tile-meta > :only-child {
+  margin-inline-start: auto;
 }
 
 .catalogue-tile[data-project="aves-lair-community"] .catalogue-cover {
@@ -382,11 +415,6 @@
   font-size: 13px;
 }
 
-.catalogue-end div {
-  display: grid;
-  gap: 6px;
-}
-
 .catalogue-end a {
   color: var(--catalogue-accent);
   text-decoration: underline;
@@ -466,6 +494,12 @@
 
   .catalogue-column {
     display: contents;
+  }
+
+  .catalogue-band-pair:has([data-project="ao-studio"]) {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: clamp(200px, 58vw, 390px);
   }
 
   .catalogue-band-feature > .catalogue-column:first-child > .catalogue-tile,

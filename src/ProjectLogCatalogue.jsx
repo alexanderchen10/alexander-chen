@@ -7,12 +7,6 @@ const filters = [
   { name: "Completed", matches: (record) => !record.ongoing },
 ];
 
-const coverOrder = [
-  "utopia-vinyl", "corcoran-oakville-grand-opening", "gta-imaging",
-  "123dentist", "loblaw-employer-brand", "tt-supermarket", "veerah",
-  "icff-lavazza-inclucity", "chennyvisuals", "aves-lair-community",
-];
-
 function catalogueBands(records) {
   const bands = [];
   let remaining = records;
@@ -34,7 +28,7 @@ function catalogueBands(records) {
 }
 
 function RecordTile({ record, href, eager }) {
-  const { project, number, ongoing } = record;
+  const { project, number, ongoing, route, kicker } = record;
   const cover = project.poster || project.cardImage || project.image || project.coverImage;
   const framed = project.slug === "gta-imaging" || cover === project.coverImage;
   const titleId = `catalogue-title-${project.slug}`;
@@ -43,7 +37,7 @@ function RecordTile({ record, href, eager }) {
     <article className={`catalogue-tile${framed ? " catalogue-tile-framed" : ""}`} data-project={project.slug}>
       <a
         className="catalogue-tile-link"
-        href={href(`project-log/${project.slug}`)}
+        href={href(route)}
         aria-labelledby={titleId}
         aria-describedby={`${titleId}-meta`}
       >
@@ -57,11 +51,11 @@ function RecordTile({ record, href, eager }) {
           />
         )}
         <div className="catalogue-tile-meta" id={`${titleId}-meta`}>
-          <span>LOG-{number}</span>
+          {number && <span>LOG-{number}</span>}
           <span>{ongoing ? "Ongoing" : "Completed"}</span>
         </div>
         <div className="catalogue-caption">
-          {project.coverEyebrow && <p className="catalogue-kicker">{project.coverEyebrow}</p>}
+          {kicker && <p className="catalogue-kicker">{kicker}</p>}
           <h2 id={titleId}>{project.title}<span aria-hidden="true">↗</span></h2>
           <p className="catalogue-role">{project.role}</p>
           <div className="catalogue-description">
@@ -73,21 +67,13 @@ function RecordTile({ record, href, eager }) {
   );
 }
 
-export function ProjectLogCatalogue({ projects, isOngoing, href }) {
+export function ProjectLogCatalogue({ title, records, href, footerLink }) {
   const [filter, setFilter] = useState(filters[0]);
   const [open, setOpen] = useState(false);
   const tools = useRef(null);
   const trigger = useRef(null);
-  const records = projects.map((project, index) => ({
-    project,
-    number: String(index + 1).padStart(3, "0"),
-    ongoing: isOngoing(project),
-  }));
-  const rank = (record) => {
-    const index = coverOrder.indexOf(record.project.slug);
-    return index === -1 ? coverOrder.length : index;
-  };
-  const shown = records.filter(filter.matches).sort((a, b) => rank(a) - rank(b));
+  const hasMultipleStatuses = records.some(record => record.ongoing) && records.some(record => !record.ongoing);
+  const shown = records.filter(filter.matches);
   const bands = catalogueBands(shown);
 
   useEffect(() => {
@@ -112,9 +98,9 @@ export function ProjectLogCatalogue({ projects, isOngoing, href }) {
 
   return (
     <main className="main-content project-log-catalogue">
-      <h1 className="catalogue-sr-only">Project &amp; Documentation Log</h1>
+      <header className="catalogue-heading"><h1>{title}</h1></header>
       <p className="catalogue-sr-only" role="status">{shown.length} {shown.length === 1 ? "record" : "records"} shown</p>
-      <div
+      {hasMultipleStatuses && <div
         className="catalogue-tools"
         ref={tools}
         onBlur={(event) => {
@@ -147,8 +133,8 @@ export function ProjectLogCatalogue({ projects, isOngoing, href }) {
             </button>
           ))}
         </div>
-      </div>
-      <section className="catalogue-grid" aria-label="Project records">
+      </div>}
+      <section className="catalogue-grid" aria-label={title === "Projects" ? "Independent projects" : "Selected work"}>
         {bands.map(({ layout, columns }, index) => (
           <div className={`catalogue-band catalogue-band-${layout}`} key={columns[0][0].project.slug}>
             {columns.map((column) => (
@@ -161,12 +147,7 @@ export function ProjectLogCatalogue({ projects, isOngoing, href }) {
           </div>
         ))}
       </section>
-      <footer className="catalogue-end">
-        <div>
-          <p>The problems, design decisions, and evidence behind each project.</p>
-          <a href={href("project-log/utopia-vinyl")}>Utopia Vinyl · latest documentation Nov 11, 2026</a>
-        </div>
-      </footer>
+      {footerLink && <footer className="catalogue-end"><a href={href(footerLink.route)}>{footerLink.label} <span aria-hidden="true">↗</span></a></footer>}
     </main>
   );
 }

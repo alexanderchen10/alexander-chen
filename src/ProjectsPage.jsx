@@ -1,12 +1,18 @@
 import { useState } from "react";
-import { workProjects } from "./data";
 import { WordDropHeading } from "./WordDropHeading";
 import { ProjectLogCatalogue } from "./ProjectLogCatalogue";
+import {
+  collectionForProject,
+  independentProjects,
+  isOngoing as ongoing,
+  isOngoingExperience,
+  PROJECT_CATALOGUE_ROUTE,
+  projectLogRecords as projects,
+  workExperienceProjects,
+} from "./portfolioCatalogue";
 import "./ProjectsPage.css";
 
 const href = (route) => `${import.meta.env.BASE_URL}#${route}`;
-const projects = [...workProjects.filter(p => !p.parentSlug)].sort((a,b) => (b.slug === "utopia-vinyl") - (a.slug === "utopia-vinyl"));
-const ongoing = p => /ongoing|present/i.test(`${p.status || ""} ${p.period || ""}`);
 const scroll = id => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 const changes = [
   ["Seamless storefront demonstration", "Published a 15-second walkthrough from browsing records to adding an LP to the cart. A visible cursor, deliberate hover pauses, and matching opening and closing frames make the interaction easier to follow."],
@@ -36,15 +42,38 @@ export function ProjectsPage({ Media }) {
   </main>;
 }
 
-export function ProjectLogPage({ slug }) {
-  const project = slug ? projects.find(p => p.slug === slug) : null;
-  if (slug && !project) return <main className="work-index main-content"><header className="work-index-hero"><div><h1>Record not found</h1><a href={href("project-log")}>All project records ↗</a></div></header></main>;
-  if (project) return <main className="work-index main-content work-record-detail">
-    <header className="work-index-hero"><div><a className="work-back" href={href("project-log")}>← All project records</a><p className="work-eyebrow">Project record / {ongoing(project) ? "Ongoing" : "Completed"}</p><h1>{project.title}</h1><p className="work-intro">{project.homeDescription || project.description}</p></div><div className="work-hero-actions"><a className="work-action primary" href={href(`project/${project.slug}`)}>Read case study <span>↗</span></a>{project.liveUrl && <a className="work-action" href={project.liveUrl} target="_blank" rel="noreferrer">Visit live site <span>↗</span></a>}</div></header>
+function PortfolioCatalogue({ experience }) {
+  const entries = experience ? workExperienceProjects : independentProjects;
+  const records = entries.map(project => {
+    const index = projects.indexOf(project);
+    return {
+      project,
+      number: index < 0 ? null : String(index + 1).padStart(3, "0"),
+      ongoing: experience ? isOngoingExperience(project) : ongoing(project),
+      route: experience ? `${PROJECT_CATALOGUE_ROUTE}/${project.slug}` : project.slug === "ao-studio" ? "ao-studio" : `project/${project.slug}`,
+      kicker: experience && project.organization && !project.organization.startsWith(project.title)
+        ? project.organization
+        : project.coverEyebrow,
+    };
+  });
+  const footerLink = experience
+    ? { route: "experience", label: "Full work history" }
+    : { route: `${PROJECT_CATALOGUE_ROUTE}/utopia-vinyl`, label: "Utopia Vinyl · latest documentation Nov 11, 2026" };
+
+  return <ProjectLogCatalogue title={experience ? "Work Experience" : "Projects"} records={records} href={href} footerLink={footerLink} />;
+}
+
+export function ProjectLogPage({ slug, experience = false }) {
+  if (!slug) return <PortfolioCatalogue experience={experience} />;
+  const project = projects.find(p => p.slug === slug);
+  if (!project) return <main className="work-index main-content"><header className="work-index-hero"><div><h1>Record not found</h1><a href={href(PROJECT_CATALOGUE_ROUTE)}>View Projects ↗</a></div></header></main>;
+  const collection = collectionForProject(project);
+
+  return <main className="work-index main-content work-record-detail">
+    <header className="work-index-hero"><div><a className="work-back" href={href(collection.route)}>← {collection.label}</a><p className="work-eyebrow">Project record / {ongoing(project) ? "Ongoing" : "Completed"}</p><h1>{project.title}</h1><p className="work-intro">{project.homeDescription || project.description}</p></div><div className="work-hero-actions"><a className="work-action primary" href={href(`project/${project.slug}`)}>Read case study <span>↗</span></a>{project.liveUrl && <a className="work-action" href={project.liveUrl} target="_blank" rel="noreferrer">Visit live site <span>↗</span></a>}</div></header>
     <dl className="work-record-meta"><div><dt>Role</dt><dd>{project.role}</dd></div><div><dt>Period</dt><dd>{project.period}</dd></div><div><dt>Organization</dt><dd>{project.organization}</dd></div></dl>
     <section className="work-record-section"><p className="work-eyebrow">01 / Evidence &amp; outcomes</p><h2>What the work demonstrates.</h2><ul>{(project.impact || [project.description]).map(item => <li key={item}>{item}</li>)}</ul></section>
     {project.slug === "utopia-vinyl" && <><section className="work-record-section"><p className="work-eyebrow">02 / Design decisions</p><h2>Make the work easier for both sides.</h2><div className="work-decision-grid"><article><h3>Design for the seller</h3><p>Larger controls, photo previews, manual review, and on-demand assistance support a repeatable listing routine.</p></article><article><h3>Help buyers decide</h3><p>Record photography, edition and condition details, guest checkout, and a persistent cart reduce uncertainty before an order.</p></article><article><h3>Report results clearly</h3><p>Paid and awaiting-payment orders stay separate. Dated figures and scope notes make the evidence easier to assess.</p></article></div></section><section className="work-record-section"><p className="work-eyebrow">03 / Documentation history</p><h2>Latest published updates.</h2><p className="work-record-date">November 11, 2026 · Portfolio documentation</p><ol className="work-change-list">{changes.map(([title,body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol></section></>}
     {project.sourceUrl && <a className="work-action" href={project.sourceUrl} target="_blank" rel="noreferrer">{project.sourceLabel || "View supporting material"} <span>↗</span></a>}
   </main>;
-  return <ProjectLogCatalogue projects={projects} isOngoing={ongoing} href={href} />;
 }

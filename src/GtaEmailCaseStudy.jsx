@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { beforeEmail, afterEmail } from './GtaEmailPreviews';
 import { ProjectHero } from './ProjectPresentation';
+import { WORK_EXPERIENCE_ROUTE } from './portfolioCatalogue';
 import './GtaEmailCaseStudy.css';
 
 const reports = [
@@ -116,8 +117,8 @@ export default function GtaEmailCaseStudy() {
       title="Email campaign improvements."
       eyebrow="GTA Imaging / Campaign 01 / October 2026"
       description="I redesigned a B2B newsletter to help professional photographers discover print products, build premium packages and create thoughtful client gifts."
-      backHref="#experience"
-      backLabel="GTA Imaging / Professional experience"
+      backHref={`#${WORK_EXPERIENCE_ROUTE}`}
+      backLabel="Work Experience"
       media={<img className="visual project-asset" src={`${import.meta.env.BASE_URL}projects/work/gta-imaging/squarespace.png`} alt="GTA Imaging redesigned October newsletter" loading="eager" />}
       meta={[{ label: 'Role', value: 'Client Success & Email Marketing Specialist' }, { label: 'Timeline', value: 'October 2026' }]}
       actions={<a href="#gta-results" onClick={event=>{event.preventDefault();document.getElementById('gta-results')?.scrollIntoView({behavior:'smooth'});}}>Explore the results <span aria-hidden="true">↓</span></a>}
