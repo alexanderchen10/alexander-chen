@@ -90,7 +90,7 @@
   overflow-wrap: anywhere;
 }
 
-.studio-work-shell :is(.work-log-page, .work-record-detail) h1 {
+.studio-work-shell .work-record-detail h1 {
   font-size: clamp(39px, 7.1vw, 106px);
 }
 
@@ -100,7 +100,7 @@
 }
 
 .studio-work-shell .work-eyebrow,
-.studio-work-shell :is(.work-record-meta, .work-log-record) dt {
+.studio-work-shell .work-record-meta dt {
   color: var(--flow-accent);
   letter-spacing: .09em;
 }
@@ -248,12 +248,8 @@
   row-gap: 14px;
 }
 
-.studio-work-shell .work-log-summary > span,
 .studio-work-shell .work-record-meta {
   padding-inline: clamp(15px, 2.8vw, 36px);
-}
-
-.studio-work-shell :is(.work-log-summary, .work-log-record, .work-record-meta) {
   border-radius: var(--portfolio-media-radius);
   background: var(--studio-surface);
 }
@@ -490,10 +486,6 @@
   .studio-work-shell .work-project-list,
   .studio-work-shell :is(.work-index-hero, .ao-studio-hero, .ao-studio-story, .about-layout, .about-section-heading, .about-foundation-grid, .education-intro) {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .studio-work-shell .work-record-grid {
-    gap: 16px;
   }
 
   .studio-work-shell .ao-studio-hero-copy {

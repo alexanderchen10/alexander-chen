@@ -446,7 +446,7 @@ function Sidebar({ page, route, homeSection, navigate, projectProgress }) {
     <header className="sidebar global-topbar grouped-topbar">
       <div className="topbar-primary">
         <a className="brand desktop-brand-lockup" aria-label="Alexander Chen portfolio home" href={routeHref()} onClick={event => navigate(event, "/")}>
-          <span className="brand-logo"><BrandMark light={page === "home"} /></span>
+          <span className="brand-logo"><BrandMark light={page === "home" || page === "project-log"} /></span>
           <span className="desktop-brand-copy"><strong>Alexander Chen</strong></span>
         </a>
         <PortfolioNavigation page={page} route={route} homeSection={homeSection} navigate={navigate} />

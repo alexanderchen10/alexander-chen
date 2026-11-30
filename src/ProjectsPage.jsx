@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { workProjects } from "./data";
 import { WordDropHeading } from "./WordDropHeading";
+import { ProjectLogCatalogue } from "./ProjectLogCatalogue";
 import "./ProjectsPage.css";
 
 const href = (route) => `${import.meta.env.BASE_URL}#${route}`;
@@ -37,7 +38,6 @@ export function ProjectsPage({ Media }) {
 
 export function ProjectLogPage({ slug }) {
   const project = slug ? projects.find(p => p.slug === slug) : null;
-  const [filter, setFilter] = useState("All records");
   if (slug && !project) return <main className="work-index main-content"><header className="work-index-hero"><div><h1>Record not found</h1><a href={href("project-log")}>All project records ↗</a></div></header></main>;
   if (project) return <main className="work-index main-content work-record-detail">
     <header className="work-index-hero"><div><a className="work-back" href={href("project-log")}>← All project records</a><p className="work-eyebrow">Project record / {ongoing(project) ? "Ongoing" : "Completed"}</p><h1>{project.title}</h1><p className="work-intro">{project.homeDescription || project.description}</p></div><div className="work-hero-actions"><a className="work-action primary" href={href(`project/${project.slug}`)}>Read case study <span>↗</span></a>{project.liveUrl && <a className="work-action" href={project.liveUrl} target="_blank" rel="noreferrer">Visit live site <span>↗</span></a>}</div></header>
@@ -46,10 +46,5 @@ export function ProjectLogPage({ slug }) {
     {project.slug === "utopia-vinyl" && <><section className="work-record-section"><p className="work-eyebrow">02 / Design decisions</p><h2>Make the work easier for both sides.</h2><div className="work-decision-grid"><article><h3>Design for the seller</h3><p>Larger controls, photo previews, manual review, and on-demand assistance support a repeatable listing routine.</p></article><article><h3>Help buyers decide</h3><p>Record photography, edition and condition details, guest checkout, and a persistent cart reduce uncertainty before an order.</p></article><article><h3>Report results clearly</h3><p>Paid and awaiting-payment orders stay separate. Dated figures and scope notes make the evidence easier to assess.</p></article></div></section><section className="work-record-section"><p className="work-eyebrow">03 / Documentation history</p><h2>Latest published updates.</h2><p className="work-record-date">November 11, 2026 · Portfolio documentation</p><ol className="work-change-list">{changes.map(([title,body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol></section></>}
     {project.sourceUrl && <a className="work-action" href={project.sourceUrl} target="_blank" rel="noreferrer">{project.sourceLabel || "View supporting material"} <span>↗</span></a>}
   </main>;
-  const shown = projects.filter(p => filter === "All records" || (filter === "Ongoing" ? ongoing(p) : !ongoing(p)));
-  return <main className="work-index work-log-page main-content">
-    <header className="work-index-hero"><div><p className="work-eyebrow">Public work record / 2026</p><h1>Project &amp;<br />Documentation Log</h1><p className="work-intro">The problems, design decisions, and evidence behind each project.</p></div><div className="work-hero-actions"><button className="work-action primary" onClick={() => scroll("project-records")}>Browse records <span>↓</span></button><a className="work-action" href={href("work")}>All projects <span>↗</span></a></div></header>
-    <div className="work-log-summary"><span><strong>{projects.length}</strong> project records</span><span>Case studies &amp; supporting evidence</span><span>Utopia Vinyl · latest documentation: Nov 11, 2026</span></div>
-    <section className="work-directory" id="project-records"><div className="work-directory-heading"><div><p className="work-eyebrow">01 / Project records</p><h2>Behind the work.</h2></div><span aria-live="polite">{shown.length} records</span></div><div className="work-filters" aria-label="Filter project records">{["All records","Ongoing","Completed"].map(f=><button key={f} aria-pressed={filter === f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="work-record-grid">{shown.map(p=><article className="work-log-record" key={p.slug}><div className="work-record-top"><span>LOG-{String(projects.indexOf(p)+1).padStart(3,"0")}</span><span>{ongoing(p)?"Ongoing":"Completed"}</span></div><h3>{p.title}</h3><dl><dt>Design problem</dt><dd>{p.homeDescription || p.description}</dd><dt>My role</dt><dd>{p.role}</dd></dl><a href={href(`project-log/${p.slug}`)}>Open record ↗</a></article>)}</div></section>
-  </main>;
+  return <ProjectLogCatalogue projects={projects} isOngoing={ongoing} href={href} />;
 }
