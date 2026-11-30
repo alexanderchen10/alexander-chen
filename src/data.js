@@ -972,6 +972,10 @@ export const workProjects = [
             number: "01",
             eyebrow: "Launch campaign · Meta & Reddit",
             title: "San Jose store opening",
+            workHero: {
+              src: "/projects/work/tt-supermarket/san-jose-campaign-hero.webp",
+              alt: "Fresh produce from the San Jose launch campaign",
+            },
             bannerVideo: "/projects/work/tt-supermarket/san-jose-banner-preview.mp4",
             bannerPoster: "/projects/work/tt-supermarket/san-jose-banner-poster.webp",
             bannerFit: "contain",
@@ -1345,6 +1349,7 @@ export const workProjects = [
             number: "01",
             eyebrow: "Recruitment campaign · No Frills",
             title: "No Frills Franchise Academy",
+            workHero: { fit: "cover", position: "82% center" },
             bannerYouTubeId: "tk7ZwaUnO1s",
             bannerPresentation: "player",
             bannerSourceUrl: "https://youtu.be/tk7ZwaUnO1s",

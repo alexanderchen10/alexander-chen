@@ -1,6 +1,7 @@
 import { commitPage, trackPlayground } from "./analytics";
 import { canonicalRoute, normalizeRoute } from "./analyticsRoutes";
 import { ProjectLogPage } from "./ProjectsPage";
+import { WorkCaseStudyPage } from "./WorkCaseStudyPage";
 import { AO_STUDIO_CLIENTS_ROUTE, collectionForProject, PROJECT_CATALOGUE_ROUTE, projectLogRecords, WORK_EXPERIENCE_ROUTE } from "./portfolioCatalogue";
 import { WordDropHeading } from "./WordDropHeading";
 import SkillsSelector from "./SkillsSelector";
@@ -10,7 +11,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { about, aoStudioClientProjectSlugs, aoStudioClients, aoStudioProjectSlugs, playgroundItems, profile, utopiaMetrics, utopiaLifetimeTotals, workProjects } from "./data";
 import AlexLifeGame from "./AlexLifeGame";
-import GtaEmailCaseStudy from "./GtaEmailCaseStudy";
 import YouTubeBanner from "./YouTubeBanner";
 import { ProjectHero, ProjectCollectionCard } from "./ProjectPresentation";
 import UtopiaBuyerJourney from "./UtopiaBuyerJourney";
@@ -457,12 +457,12 @@ function PortfolioNavigation({ page, route, homeSection, navigate, project }) {
   );
 }
 
-function Sidebar({ page, route, homeSection, navigate, projectProgress, project }) {
+function Sidebar({ page, route, homeSection, navigate, projectProgress, project, workCase }) {
   return (
     <header className="sidebar global-topbar grouped-topbar">
       <div className="topbar-primary">
         <a className="brand desktop-brand-lockup" aria-label="Alexander Chen portfolio home" href={routeHref()} onClick={event => navigate(event, "/")}>
-          <span className="brand-logo"><BrandMark light={page === "home" || page === PROJECT_CATALOGUE_ROUTE || page === WORK_EXPERIENCE_ROUTE} /></span>
+          <span className="brand-logo"><BrandMark light={workCase || page === "home" || page === PROJECT_CATALOGUE_ROUTE || page === WORK_EXPERIENCE_ROUTE} /></span>
           <span className="desktop-brand-copy"><strong>Alexander Chen</strong></span>
         </a>
         <PortfolioNavigation page={page} route={route} homeSection={homeSection} navigate={navigate} project={project} />
@@ -4180,6 +4180,7 @@ export default function App() {
   const { page, route, navigate } = usePage();
   const clock = useClock();
   const [homeSection, setHomeSection] = useState("home-about");
+  const [workCaseScrolled, setWorkCaseScrolled] = useState(false);
   useEffect(() => {
     if (page !== "home") return;
     let frame = 0;
@@ -4206,6 +4207,8 @@ export default function App() {
   const isProjectLog = page === PROJECT_CATALOGUE_ROUTE || page.startsWith(`${PROJECT_CATALOGUE_ROUTE}/`);
   const recordSlug = isProjectLog ? page.split("/")[1] : undefined;
   const selectedRecord = recordSlug ? projectLogRecords.find(project => project.slug === recordSlug) : undefined;
+  const portfolioProject = selectedProject || selectedRecord;
+  const isWorkCase = Boolean(portfolioProject && collectionForProject(portfolioProject).route === WORK_EXPERIENCE_ROUTE);
   const isStudioWork = Boolean(selectedProject) || ["ao-studio", AO_STUDIO_CLIENTS_ROUTE, "about", "education", WORK_EXPERIENCE_ROUTE].includes(page) || isProjectLog;
   const isEditorialPlayground = isPlayground && !["playground/alexs-life", "playground/alexs-life-hifi"].includes(page);
   const isIcffGallery = selectedProject?.slug === "icff-distillery-opening-night-2025";
@@ -4215,8 +4218,16 @@ export default function App() {
     experience: { label: "Professional experience", containerId: "experience", sections: about.experience.map((item,index)=>({id:`experience-role-${index}`,label:item.organization})) },
     "home-education": { label: "Education section", containerId: "home-education", sections: [{id:"home-education",label:"Education"}] },
   };
-  const projectProgress = !isPlayground ? projectProgressFor(selectedProject, selectedDetail) || (page === "home" ? homeProgress[homeSection] : page === "education" ? { label: "Education page", sections: [{id:"education-degree-title",label:"Degree"},{id:"education-beyond-title",label:"Credentials"}] } : null) : null;
+  const projectProgress = !isPlayground && !isWorkCase ? projectProgressFor(selectedProject, selectedDetail) || (page === "home" ? homeProgress[homeSection] : page === "education" ? { label: "Education page", sections: [{id:"education-degree-title",label:"Degree"},{id:"education-beyond-title",label:"Credentials"}] } : null) : null;
   const usesTopbar = !isPlayground;
+
+  useEffect(() => {
+    if (!isWorkCase) return;
+    const update = () => setWorkCaseScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [isWorkCase]);
 
   useEffect(() => {
     document.documentElement.classList.add("js");
@@ -4244,10 +4255,12 @@ export default function App() {
   }, [page, route]);
 
   return (
-    <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${isStudioWork ? " studio-work-shell" : ""}${isEditorialPlayground ? " portfolio-playground-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}`}>
+    <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${isStudioWork ? " studio-work-shell" : ""}${isEditorialPlayground ? " portfolio-playground-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}${isWorkCase ? ` work-case-shell${workCaseScrolled ? " work-case-scrolled" : ""}` : ""}`}>
       {!isPlayground && !isStudioWork && <><div className="page-fade page-fade-top" /><div className="page-fade page-fade-bottom" /></>}
-      {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} project={selectedProject || selectedRecord} />}
-      {isProjectLog || page === WORK_EXPERIENCE_ROUTE ? (
+      {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} project={portfolioProject} workCase={isWorkCase} />}
+      {isWorkCase ? (
+        <WorkCaseStudyPage key={page} project={portfolioProject} detail={selectedDetail} record={Boolean(selectedRecord)} href={routeHref} detailRoute={projectDetailRoute} />
+      ) : isProjectLog || page === WORK_EXPERIENCE_ROUTE ? (
         <ProjectLogPage key={page} slug={recordSlug} experience={page === WORK_EXPERIENCE_ROUTE} />
       ) : page === "education" ? (
         <EducationPage />
@@ -4279,8 +4292,6 @@ export default function App() {
         <IcffGalleryPage clock={clock} navigate={navigate} project={selectedProject} />
       ) : selectedProject?.slug === "utopia-vinyl" ? (
         <UtopiaVinylPage clock={clock} navigate={navigate} project={selectedProject} />
-      ) : selectedProject?.slug === "gta-imaging" ? (
-        <GtaEmailCaseStudy />
       ) : selectedProject ? (
         <CaseStudyPage clock={clock} navigate={navigate} project={selectedProject} />
       ) : (
