@@ -381,12 +381,18 @@ export const aoStudioClients = [
 ];
 
 // Verified against the signed-in Sales & Traffic and Orders dashboards.
-// Current valid order totals include awaiting payment. Paid and traffic metrics
-// use the dashboard's rolling 30-day window, separate from weekly Progress.
+export const utopiaEditorialCover = {
+  src: "/projects/work/utopia-vinyl/utopia-vinyl-turntable-cover.webp",
+  alt: "A vinyl record on a turntable beside a green plant",
+  position: "38% 45%",
+};
+
 export const utopiaLifetimeTotals = {
   orders: 28, sales: "NT$22,229", asOf: "November 12, 2026", period: "October 19–November 12, 2026",
 };
 
+// Current valid order totals include awaiting payment. Paid and traffic metrics
+// use the dashboard's rolling 30-day window, separate from weekly Progress.
 export const utopiaMetrics = {
   asOf: "November 11, 2026",
   timeZone: "Toronto time",
@@ -1759,6 +1765,9 @@ export const workProjects = [
     coverEyebrow: "Community · Content strategy",
     coverTitle: "Aves Lair",
     coverMetric: "600+ community members",
+    workHero: {
+      brand: { logo: "/projects/work/aves-lair/aves-lair-wordmark-transparent.png", color: "#47317f", dark: true },
+    },
     coverImage: "/projects/work/aves-lair/aves-lair-logo-purple.png",
     coverImageAlt: "Aves Lair",
     coverImageStyle: "aves-logo",

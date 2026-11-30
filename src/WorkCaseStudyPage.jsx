@@ -5,13 +5,16 @@ const asset = (src) => /^https?:\/\//.test(src) ? src : `${import.meta.env.BASE_
 
 function projectCover(project, entry, studioCase) {
   const hero = entry ? entry.workHero : project.workHero;
+  const projectBrand = project.workHero?.brand;
   const detailImage = [
     ...(entry?.heroItems || []),
     ...(entry?.items || []),
     ...(entry?.storyboardItems || []),
   ].find(item => item.hero !== false && (item.type === "image" || item.poster));
   const detailSrc = entry?.bannerPoster || entry?.cover || detailImage?.poster || detailImage?.previewSrc || detailImage?.src;
-  const projectSrc = !entry || !studioCase ? project.poster || project.image || project.coverImage : undefined;
+  const projectSrc = !entry || !studioCase
+    ? project.poster || project.image || (projectBrand ? project.workHero.src : project.coverImage)
+    : undefined;
   const src = hero?.src || detailSrc || projectSrc;
   const family = project.parentSlug || project.slug;
   return {
@@ -19,10 +22,44 @@ function projectCover(project, entry, studioCase) {
     alt: hero?.alt || (detailSrc ? entry?.coverAlt || detailImage?.alt : project.imageAlt || project.coverImageAlt) || "",
     contain: hero?.fit ? hero.fit === "contain" : detailSrc
       ? !entry.bannerPoster && (entry.coverFit === "contain" || Boolean(entry.prototypeGallery || entry.storyboardItems))
-      : project.slug === "gta-imaging" || project.slug === "aves-lair-community",
+      : project.slug === "gta-imaging",
     position: hero?.position,
-    brand: studioCase && !src ? aoStudioCaseBrands[family] : undefined,
+    brand: !src ? projectBrand || (studioCase ? aoStudioCaseBrands[family] : undefined) : undefined,
   };
+}
+
+export function WorkCaseHero({ id = "work-case-overview", titleId = "work-case-title", title, category, summary, cover, collection, href, company, parentRoute }) {
+  const className = [
+    "work-case-hero",
+    cover.contain && "work-case-hero-contain",
+    cover.brand && "work-case-hero-logo",
+    cover.brand?.dark && "work-case-hero-logo-dark",
+  ].filter(Boolean).join(" ");
+  const style = { "--work-case-image-position": cover.position, "--work-case-brand-color": cover.brand?.color };
+
+  return <header id={id} className={className} style={style}>
+    {cover.src && <>
+      {cover.contain && <img className="work-case-hero-backing" src={asset(cover.src)} alt="" aria-hidden="true" />}
+      <img className="work-case-hero-image" src={asset(cover.src)} alt={cover.alt} fetchPriority="high" />
+    </>}
+    {cover.brand && <div className="work-case-brand-art" aria-hidden="true">
+      {cover.brand.logo ? <img src={asset(cover.brand.logo)} alt="" fetchPriority="high" /> : <span>{cover.brand.name}</span>}
+    </div>}
+    <div className="work-case-hero-frame">
+      <div className="work-case-hero-heading">
+        <nav className="work-case-breadcrumb" aria-label="Breadcrumb">
+          <a href={href(collection.route)}>{collection.label}</a>
+          {company && <><span aria-hidden="true">/</span>{parentRoute ? <a href={href(parentRoute)}>{company}</a> : <span>{company}</span>}</>}
+        </nav>
+        <h1 id={titleId}>{title}</h1>
+      </div>
+      <div className="work-case-hero-summary">
+        <p className="work-case-category">{category}</p>
+        <p className="work-case-kicker">What I did</p>
+        <p>{summary}</p>
+      </div>
+    </div>
+  </header>;
 }
 
 function Section({ title, eyebrow, children }) {
@@ -241,38 +278,24 @@ export function WorkCaseStudyPage({ project, collection, detail, record, href, d
     ...(project.meta || []),
   ];
   const company = project.parentTitle || (studioCase ? project.organization?.replace(/ · AO Studio$/, "") : project.organization);
-  const parentRoute = `project/${project.parentSlug || project.slug}`;
+  const parentRoute = entry || project.parentSlug ? `project/${project.parentSlug || project.slug}` : undefined;
   const isGta = project.slug === "gta-imaging" && !record;
-  const heroStyle = { "--work-case-image-position": cover.position, "--work-case-brand-color": cover.brand?.color };
   const articleLinkShown = !record && !entry && !project.chapters?.length
     && project.mediaSections?.some(section => section.article?.url === project.sourceUrl);
   const sourceLink = project.sourceUrl && !articleLinkShown;
 
   return <main className="main-content work-case-page">
     <article>
-      <header className={`work-case-hero${cover.contain ? " work-case-hero-contain" : ""}${cover.brand ? " work-case-hero-logo" : ""}`} style={heroStyle}>
-        {cover.src && <>
-          {cover.contain && <img className="work-case-hero-backing" src={asset(cover.src)} alt="" aria-hidden="true" />}
-          <img className="work-case-hero-image" src={asset(cover.src)} alt={cover.alt} fetchPriority="high" />
-        </>}
-        {cover.brand && <div className="work-case-brand-art" aria-hidden="true">
-          {cover.brand.logo ? <img src={asset(cover.brand.logo)} alt="" fetchPriority="high" /> : <span>{cover.brand.name}</span>}
-        </div>}
-        <div className="work-case-hero-frame">
-          <div className="work-case-hero-heading">
-            <nav className="work-case-breadcrumb" aria-label="Breadcrumb">
-              <a href={href(collection.route)}>{collection.label}</a>
-              {company && <><span aria-hidden="true">/</span>{entry || project.parentSlug ? <a href={href(parentRoute)}>{company}</a> : <span>{company}</span>}</>}
-            </nav>
-            <h1>{title}</h1>
-          </div>
-          <div className="work-case-hero-summary">
-            <p className="work-case-category">{entry?.eyebrow || project.coverEyebrow || project.role}</p>
-            <p className="work-case-kicker">What I did</p>
-            <p>{isGta ? "I redesigned a B2B newsletter to help professional photographers discover print products, build premium packages and create thoughtful client gifts." : summary}</p>
-          </div>
-        </div>
-      </header>
+      <WorkCaseHero
+        title={title}
+        category={entry?.eyebrow || project.coverEyebrow || project.role}
+        summary={isGta ? "I redesigned a B2B newsletter to help professional photographers discover print products, build premium packages and create thoughtful client gifts." : summary}
+        cover={cover}
+        collection={collection}
+        href={href}
+        company={company}
+        parentRoute={parentRoute}
+      />
       <div className="work-case-body">
         {!record && !entry && !isGta && cover.src && !cover.contain && !project.projectCollection?.length && <Gallery title={title} items={[cover]} lead />}
         <Facts items={facts} />
@@ -286,7 +309,7 @@ export function WorkCaseStudyPage({ project, collection, detail, record, href, d
           {sourceLink && <li><SourceLink href={project.sourceUrl}>{project.sourceLabel || "Supporting material"}</SourceLink></li>}
           {project.liveUrl && <li><SourceLink href={project.liveUrl}>Live site</SourceLink></li>}
         </ul>}
-        {(entry || project.parentSlug) && <footer className="work-case-footer">
+        {parentRoute && <footer className="work-case-footer">
           <a href={href(parentRoute)}>{company} <span aria-hidden="true">↗</span></a>
         </footer>}
       </div>

@@ -2,6 +2,7 @@ import { commitPage, trackPlayground } from "./analytics";
 import { canonicalRoute, normalizeRoute } from "./analyticsRoutes";
 import { ProjectLogPage } from "./ProjectsPage";
 import { WorkCaseStudyPage } from "./WorkCaseStudyPage";
+import UtopiaVinylPage from "./UtopiaVinylPage";
 import { AO_STUDIO_CLIENTS_ROUTE, collectionForProject, PROJECT_CATALOGUE_ROUTE, projectLogRecords, WORK_EXPERIENCE_ROUTE } from "./portfolioCatalogue";
 import { WordDropHeading } from "./WordDropHeading";
 import SkillsSelector from "./SkillsSelector";
@@ -9,13 +10,10 @@ import GreetingAvatar from "./GreetingAvatar";
 import FlowDraftHome from "./FlowDraftHome";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { about, aoStudioClientProjectSlugs, aoStudioClients, aoStudioProjectSlugs, playgroundItems, profile, utopiaMetrics, utopiaLifetimeTotals, workProjects } from "./data";
+import { about, aoStudioClientProjectSlugs, aoStudioClients, aoStudioProjectSlugs, playgroundItems, profile, utopiaLifetimeTotals, workProjects } from "./data";
 import AlexLifeGame from "./AlexLifeGame";
 import YouTubeBanner from "./YouTubeBanner";
 import { ProjectHero, ProjectCollectionCard } from "./ProjectPresentation";
-import UtopiaBuyerJourney from "./UtopiaBuyerJourney";
-import UtopiaProcessTimeline from "./UtopiaProcessTimeline";
-import UtopiaSalesChart from "./UtopiaSalesChart";
 import "./ProjectJourneyNavigation.css";
 import "./HeroNaturalAvatar.css";
 import "./TtCaseStudy.css";
@@ -3300,296 +3298,6 @@ function CaseStudyPage({ clock, navigate, project }) {
   );
 }
 
-const utopiaScenes = [
-  {
-    id: "collection",
-    number: "01",
-    label: "Collection",
-    kicker: "Start with the collection",
-    title: "From collection to catalogue.",
-    body: "I replaced the empty catalogue with record photos, grading, prices, and cart actions my father could manage himself.",
-    image: "/projects/work/utopia-vinyl/catalogue-evolution.png",
-    alt: "Utopia Vinyl catalogue evolving from an empty prototype into shoppable stock",
-    caption: "A simple publishing workflow, from record photography to a shoppable listing",
-    tags: ["Collection structure", "Real record photography", "Clear catalogue facts"],
-    background: "#e9e4da",
-    accent: "#a64737",
-    ink: "#1f2528",
-  },
-  {
-    id: "seller",
-    number: "02",
-    label: "Seller",
-    kicker: "Design for the person doing the work",
-    title: "An accessible listing workflow.",
-    body: "I designed larger controls, photo previews, and draft checks around my father’s routine, with optional AI help for preparing listings.",
-    image: "/projects/work/utopia-vinyl/seller-workflow.png",
-    alt: "Accessible seller workflow from the Utopia Vinyl project review",
-    caption: "A practical path from record photography to a reviewed listing",
-    tags: ["Accessible controls", "AI on demand", "Manual review", "Batch publishing"],
-    background: "#dce8e6",
-    accent: "#236c66",
-    ink: "#182a29",
-  },
-  {
-    id: "model",
-    number: "03",
-    label: "Model",
-    kicker: "Choose the operating model",
-    title: "A clear commerce model.",
-    body: "I chose an independent storefront to keep costs down and shape ordering around our Taiwan workflow.",
-    image: "/projects/work/utopia-vinyl/commerce-model.png",
-    alt: "Utopia Vinyl commerce model connecting storefront, order, payment, and fulfilment",
-    caption: "Storefront → order → Tim confirms payment → fulfilment",
-    tags: ["Independent storefront", "Lower operating costs", "Taiwan workflow"],
-    background: "#e4e9ed",
-    accent: "#325d6e",
-    ink: "#18252d",
-  },
-  {
-    id: "buyer",
-    number: "04",
-    label: "Buyer",
-    kicker: "Test the path",
-    title: "Flexible checkout, fewer barriers.",
-    body: "I clarified guest checkout so buyers can order without an account, kept sign-in optional, and preserved one combined cart.",
-    image: "/projects/work/utopia-vinyl/buyer-journey.png",
-    alt: "Buyer journey improvements for guest checkout and cart persistence",
-    caption: "One combined cart, with guest checkout or optional sign-in",
-    tags: ["Guest checkout", "Persistent cart", "One combined order", "Visible order status"],
-    background: "#eee0d8",
-    accent: "#b44a35",
-    ink: "#2b211e",
-  },
-  {
-    id: "learning",
-    number: "05",
-    label: "Results",
-    kicker: "Measure, then improve",
-    title: "Early sales results.",
-    body: `Since October 19, 2026, the website has recorded ${utopiaLifetimeTotals.orders} orders and ${utopiaLifetimeTotals.sales} in total sales, as of ${utopiaLifetimeTotals.asOf}.`,
-    image: "/projects/work/utopia-vinyl/results-current.svg",
-    alt: `Utopia Vinyl: ${utopiaLifetimeTotals.orders} orders and ${utopiaLifetimeTotals.sales} total sales, ${utopiaLifetimeTotals.period}`,
-    caption: `${utopiaLifetimeTotals.period} · total sales and orders`,
-    tags: ["Order evidence", "Careful analytics", "Search visibility", "Continuous improvement"],
-    background: "#cfd8d1",
-    accent: "#2f6550",
-    ink: "#18241f",
-  },
-];
-
-function UtopiaStorefrontDemo() {
-  const videoRef = useRef(null);
-  const userPaused = useRef(false);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    const syncPlayback = () => {
-      if (!visible || document.hidden || motion.matches || userPaused.current) video.pause();
-      else video.play().catch(() => setPlaying(false));
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncPlayback();
-    }, { threshold: 0.15 });
-    observer.observe(video);
-    document.addEventListener("visibilitychange", syncPlayback);
-    motion.addEventListener("change", syncPlayback);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", syncPlayback);
-      motion.removeEventListener("change", syncPlayback);
-      video.pause();
-    };
-  }, []);
-
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    userPaused.current = !video.paused;
-    if (video.paused) video.play().catch(() => setPlaying(false));
-    else video.pause();
-  };
-
-  return (
-    <div className="utopia-storefront-demo">
-      <video ref={videoRef} src={assetHref("/projects/work/utopia-vinyl/utopia-vinyl-seamless-walkthrough.mp4")} poster={assetHref("/projects/work/utopia-vinyl/utopia-vinyl-seamless-poster.webp")} width="960" height="540" muted loop playsInline preload="metadata" aria-label="Utopia Vinyl walkthrough: browse records, view an album, and add it to the cart" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-      <button type="button" className="utopia-demo-toggle" onClick={togglePlayback} aria-label={`${playing ? "Pause" : "Play"} storefront demo`}><span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>{playing ? "Pause demo" : "Play demo"}</button>
-    </div>
-  );
-}
-
-
-function UtopiaResultsGraphic() {
-  return (
-    <div className="utopia-results-graphic" aria-label="Verified sales snapshot">
-      <p className="utopia-results-eyebrow">Store performance</p>
-      <p className="utopia-results-heading">Sales at a glance.</p>
-      <p className="utopia-results-period">{utopiaLifetimeTotals.period}<br />Updated {utopiaLifetimeTotals.asOf}</p>
-      <dl className="utopia-results-grid">
-        <div><dt>{utopiaLifetimeTotals.orders}</dt><dd>Total orders</dd></div>
-        <div><dt>{utopiaLifetimeTotals.sales}</dt><dd>Total sales</dd></div>
-      </dl>
-      <p className="utopia-results-definition">Total website sales and orders since October 19, 2026.</p>
-      <p className="utopia-results-graphic-source">Updated {utopiaLifetimeTotals.asOf}</p>
-    </div>
-  );
-}
-
-function UtopiaVinylPage({ clock, navigate, project }) {
-  const pageRef = useRef(null);
-  const [activeScene, setActiveScene] = useState(0);
-
-  useEffect(() => {
-    let frame = 0;
-    const headers = [...document.querySelectorAll(".global-topbar, .mobile-header, .mobile-project-progress .project-progress-hud")];
-    const measureNavigation = () => {
-      const page = pageRef.current;
-      if (!page) return;
-      const visibleBottom = Math.max(0, ...headers.map((item) => {
-        const bounds = item.getBoundingClientRect();
-        return bounds.height > 0 ? bounds.bottom : 0;
-      }));
-      page.style.setProperty("--utopia-stage-top", `${Math.ceil(visibleBottom + 16)}px`);
-    };
-    const update = () => {
-      frame = 0;
-      const page = pageRef.current;
-      if (!page) return;
-
-      const pageTop = page.getBoundingClientRect().top + window.scrollY;
-      const available = Math.max(page.scrollHeight - window.innerHeight, 1);
-      const ratio = Math.min(Math.max((window.scrollY - pageTop) / available, 0), 1);
-      const nextProgress = Math.round(ratio * 100);
-      page.style.setProperty("--utopia-scroll", String(nextProgress));
-
-      const marker = window.innerHeight * 0.56;
-      let nextScene = 0;
-      utopiaScenes.forEach((scene, index) => {
-        const section = document.getElementById(`utopia-${scene.id}`);
-        if (!section) return;
-
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= marker) nextScene = index;
-      });
-      setActiveScene((current) => current === nextScene ? current : nextScene);
-    };
-
-    const requestUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-
-    const resize = () => { measureNavigation(); requestUpdate(); };
-    const observer = new ResizeObserver(resize);
-    headers.forEach((header) => observer.observe(header));
-    measureNavigation();
-    update();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", resize);
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  const scrollToScene = (scene) => document.getElementById(`utopia-${scene.id}`)?.scrollIntoView({ behavior: "smooth" });
-  const reportUrl = /^https?:\/\//.test(project.sourceUrl) ? project.sourceUrl : assetHref(project.sourceUrl);
-
-  return (
-    <main className="main-content project-presentation utopia-page" ref={pageRef}>
-      <ProjectHero
-        id="utopia-overview"
-        titleId="utopia-title"
-        title="Utopia Vinyl"
-        animateTitle
-        status="Ongoing"
-        eyebrow="Product design · Independent commerce"
-        description="I’m helping my father’s record collection find its next listeners."
-        backHref={routeHref("work")}
-        backLabel="selected work"
-        onBack={(event) => navigate(event, "/", "work")}
-        media={<div className="utopia-hero-media">
-          <div className="utopia-storefront-preview">
-            <div className="utopia-storefront-bar"><span aria-hidden="true"><i /><i /><i /></span><span>utopiavinyl.com.tw</span></div>
-            <UtopiaStorefrontDemo />
-          </div>
-          <p className="utopia-hero-media-caption"><span>Guided storefront demo</span><span>Browse · catalogue · record details</span></p>
-        </div>}
-        counter="01 / 07"
-        actions={<>
-          <button type="button" onClick={() => scrollToScene(utopiaScenes[0])}>Explore the project <span aria-hidden="true">↓</span></button>
-          <a href={reportUrl} target="_blank" rel="noreferrer">November 4 report (archive) <Arrow /></a>
-        </>}
-      />
-
-      <section className="utopia-origin" aria-labelledby="utopia-origin-title">
-        <p>THE STARTING POINT</p>
-        <div>
-          <h2 id="utopia-origin-title">A new home for my father’s records.</h2>
-          <p>My father had more records than he could connect with buyers. I built a storefront and a simple workflow he could run himself.</p>
-        </div>
-        <dl>
-          <div><dt>Collection</dt><dd>Physical LPs waiting to be rediscovered</dd></div>
-          <div><dt>People</dt><dd>My father and returning or first-time collectors</dd></div>
-          <div><dt>My role</dt><dd>Product design, brand, testing, and AI-assisted delivery</dd></div>
-        </dl>
-      </section>
-
-      <div className="utopia-chapters">
-        {utopiaScenes.map((scene, index) => (
-          <section
-            className={`utopia-scene${activeScene === index ? " is-active" : ""}`}
-            id={`utopia-${scene.id}`}
-            style={{ "--scene-bg": scene.background, "--scene-accent": scene.accent, "--scene-ink": scene.ink }}
-            aria-labelledby={`utopia-${scene.id}-title`}
-            key={scene.id}
-          >
-            <div className="utopia-scene-sticky">
-              <div className="utopia-scene-copy">
-                <p className="utopia-scene-kicker"><span>{scene.number}</span>{scene.kicker}</p>
-                <h2 id={`utopia-${scene.id}-title`}>{scene.title}</h2>
-                <p className="utopia-scene-body">{scene.body}</p>
-                <ul>{scene.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-              </div>
-              <figure className="utopia-report-frame">
-                <div className="utopia-report-bar"><span>Alexander Chen / Utopia Vinyl</span><span>{String(index + 1).padStart(2, "0")} / 05</span></div>
-                {scene.id === "learning" ? <UtopiaResultsGraphic /> : scene.id === "buyer" ? <UtopiaBuyerJourney /> : ["collection", "model"].includes(scene.id) ? <UtopiaProcessTimeline kind={scene.id} /> : <img src={assetHref(scene.image)} alt={scene.alt} loading={index === 0 ? "eager" : "lazy"} />}
-                <figcaption><span>{scene.number}</span>{scene.caption}</figcaption>
-              </figure>
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <section className="utopia-outcome" id="utopia-outcome" aria-labelledby="utopia-outcome-title">
-        <div className="utopia-outcome-copy">
-          <p>TOTAL RESULTS · {utopiaLifetimeTotals.asOf.toUpperCase()}</p>
-          <h2 id="utopia-outcome-title">From launch to real orders.</h2>
-          <p>A storefront my father can run, with real orders to learn from. These totals cover October 19 to November 12, 2026.</p>
-          <dl className="utopia-metrics">
-            <div><dt>{utopiaLifetimeTotals.orders}</dt><dd>Total orders · since October 19</dd></div>
-            <div><dt>{utopiaLifetimeTotals.sales}</dt><dd>Total sales · since October 19</dd></div>
-          </dl>
-        </div>
-        <UtopiaSalesChart />
-        <p className="utopia-results-source">Total website results: {utopiaLifetimeTotals.period}. The chart above retains the earlier, dated 30-day snapshots for comparison.</p>
-        <div className="utopia-outcome-actions">
-          <a href={reportUrl} target="_blank" rel="noreferrer">Read the archived November 4 review (24 pages) <Arrow /></a>
-          <a href={routeHref("work")} onClick={(event) => navigate(event, "/", "work")}>Return to selected work <span aria-hidden="true">↑</span></a>
-        </div>
-      </section>
-
-      <MobileFooter clock={clock} />
-    </main>
-  );
-}
-
 function IcffCollectionPage({ clock, navigate, project }) {
   const activeSection = useIcffHubActiveSection();
   const scrollToSection = (event, sectionId) => {
@@ -4121,17 +3829,6 @@ function projectProgressFor(project, detail) {
 
   if (!project) return null;
 
-  if (project.slug === "utopia-vinyl") {
-    return {
-      label: `${project.title} project journey`,
-      sections: [
-        { id: "utopia-overview", label: "Overview" },
-        ...utopiaScenes.map((scene) => ({ id: `utopia-${scene.id}`, label: scene.label })),
-        { id: "utopia-outcome", label: "Outcome" },
-      ],
-    };
-  }
-
   if (project.slug === "icff-distillery-opening-night-2025") {
     return {
       label: `${project.title} project journey`,
@@ -4209,7 +3906,8 @@ export default function App() {
   const selectedRecord = recordSlug ? projectLogRecords.find(project => project.slug === recordSlug) : undefined;
   const portfolioProject = selectedProject || selectedRecord;
   const caseCollection = portfolioProject && collectionForProject(portfolioProject);
-  const usesEditorialCase = caseCollection?.route === WORK_EXPERIENCE_ROUTE || caseCollection?.route === "ao-studio";
+  const isUtopia = portfolioProject?.slug === "utopia-vinyl";
+  const usesEditorialCase = isUtopia || caseCollection?.route === WORK_EXPERIENCE_ROUTE || caseCollection?.route === "ao-studio";
   const isStudioWork = Boolean(selectedProject) || ["ao-studio", AO_STUDIO_CLIENTS_ROUTE, "about", "education", WORK_EXPERIENCE_ROUTE].includes(page) || isProjectLog;
   const isEditorialPlayground = isPlayground && !["playground/alexs-life", "playground/alexs-life-hifi"].includes(page);
   const isIcffGallery = selectedProject?.slug === "icff-distillery-opening-night-2025";
@@ -4259,7 +3957,9 @@ export default function App() {
     <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${isStudioWork ? " studio-work-shell" : ""}${isEditorialPlayground ? " portfolio-playground-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}${usesEditorialCase ? ` work-case-shell${workCaseScrolled ? " work-case-scrolled" : ""}` : ""}`}>
       {!isPlayground && !isStudioWork && <><div className="page-fade page-fade-top" /><div className="page-fade page-fade-bottom" /></>}
       {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} project={portfolioProject} workCase={usesEditorialCase} />}
-      {usesEditorialCase ? (
+      {isUtopia && selectedProject ? (
+        <UtopiaVinylPage project={selectedProject} collection={caseCollection} href={routeHref} />
+      ) : usesEditorialCase && !isUtopia ? (
         <WorkCaseStudyPage key={page} project={portfolioProject} collection={caseCollection} detail={selectedDetail} record={Boolean(selectedRecord)} href={routeHref} detailRoute={projectDetailRoute} />
       ) : isProjectLog || page === WORK_EXPERIENCE_ROUTE ? (
         <ProjectLogPage key={page} slug={recordSlug} experience={page === WORK_EXPERIENCE_ROUTE} />
@@ -4291,8 +3991,6 @@ export default function App() {
         <IcffCollectionPage clock={clock} navigate={navigate} project={selectedProject} />
       ) : selectedProject?.slug === "icff-distillery-opening-night-2025" ? (
         <IcffGalleryPage clock={clock} navigate={navigate} project={selectedProject} />
-      ) : selectedProject?.slug === "utopia-vinyl" ? (
-        <UtopiaVinylPage clock={clock} navigate={navigate} project={selectedProject} />
       ) : selectedProject ? (
         <CaseStudyPage clock={clock} navigate={navigate} project={selectedProject} />
       ) : (

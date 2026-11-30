@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { WordDropHeading } from "./WordDropHeading";
 import { ProjectLogCatalogue } from "./ProjectLogCatalogue";
+import { WorkCaseHero } from "./WorkCaseStudyPage";
+import { utopiaEditorialCover } from "./data";
 import {
   collectionForProject,
   independentProjects,
@@ -63,17 +65,72 @@ function PortfolioCatalogue({ experience }) {
   return <ProjectLogCatalogue title={experience ? "Work Experience" : "Projects"} records={records} href={href} footerLink={footerLink} />;
 }
 
+function UtopiaProjectRecord({ project, collection }) {
+  const sourceHref = project.sourceUrl && (/^https?:\/\//.test(project.sourceUrl)
+    ? project.sourceUrl
+    : `${import.meta.env.BASE_URL}${project.sourceUrl.replace(/^\//, "")}`);
+
+  return <main className="main-content work-case-page">
+    <article>
+      <WorkCaseHero
+        id="utopia-record-overview"
+        titleId="utopia-record-title"
+        title={project.title}
+        category={`Project record / ${ongoing(project) ? "Ongoing" : "Completed"}`}
+        summary={project.homeDescription || project.description}
+        cover={utopiaEditorialCover}
+        collection={collection}
+        href={href}
+        company={project.organization}
+      />
+      <div className="work-case-body">
+        <dl className="work-case-facts">
+          <div><dt>Role</dt><dd>{project.role}</dd></div>
+          <div><dt>Period</dt><dd>{project.period}</dd></div>
+          <div><dt>Organization</dt><dd>{project.organization}</dd></div>
+        </dl>
+        <ul className="work-case-links">
+          <li><a href={href(`project/${project.slug}`)}>Read case study <span aria-hidden="true">↗</span></a></li>
+          {project.liveUrl && <li><a href={project.liveUrl} target="_blank" rel="noreferrer">Visit live site <span aria-hidden="true">↗</span></a></li>}
+        </ul>
+        <section className="work-case-section" id="utopia-record-evidence">
+          <p className="work-case-eyebrow">01 / Evidence &amp; outcomes</p>
+          <h2>What the work demonstrates.</h2>
+          <ul>{(project.impact || [project.description]).map(item => <li key={item}>{item}</li>)}</ul>
+        </section>
+        <section className="work-case-section" id="utopia-record-decisions">
+          <p className="work-case-eyebrow">02 / Design decisions</p>
+          <h2>Make the work easier for both sides.</h2>
+          <h3>Design for the seller</h3>
+          <p>Larger controls, photo previews, manual review, and on-demand assistance support a repeatable listing routine.</p>
+          <h3>Help buyers decide</h3>
+          <p>Record photography, edition and condition details, guest checkout, and a persistent cart reduce uncertainty before an order.</p>
+          <h3>Report results clearly</h3>
+          <p>Paid and awaiting-payment orders stay separate. Dated figures and scope notes make the evidence easier to assess.</p>
+        </section>
+        <section className="work-case-section" id="utopia-record-history">
+          <p className="work-case-eyebrow">03 / Documentation history</p>
+          <h2>Latest published updates.</h2>
+          <p className="work-case-source">November 11, 2026 · Portfolio documentation</p>
+          <ol>{changes.map(([title, body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol>
+        </section>
+        {sourceHref && <p><a href={sourceHref} target="_blank" rel="noreferrer">{project.sourceLabel || "View supporting material"} <span aria-hidden="true">↗</span></a></p>}
+      </div>
+    </article>
+  </main>;
+}
+
 export function ProjectLogPage({ slug, experience = false }) {
   if (!slug) return <PortfolioCatalogue experience={experience} />;
   const project = projects.find(p => p.slug === slug);
   if (!project) return <main className="work-index main-content"><header className="work-index-hero"><div><h1>Record not found</h1><a href={href(PROJECT_CATALOGUE_ROUTE)}>View Projects ↗</a></div></header></main>;
   const collection = collectionForProject(project);
+  if (project.slug === "utopia-vinyl") return <UtopiaProjectRecord project={project} collection={collection} />;
 
   return <main className="work-index main-content work-record-detail">
     <header className="work-index-hero"><div><a className="work-back" href={href(collection.route)}>← {collection.label}</a><p className="work-eyebrow">Project record / {ongoing(project) ? "Ongoing" : "Completed"}</p><h1>{project.title}</h1><p className="work-intro">{project.homeDescription || project.description}</p></div><div className="work-hero-actions"><a className="work-action primary" href={href(`project/${project.slug}`)}>Read case study <span>↗</span></a>{project.liveUrl && <a className="work-action" href={project.liveUrl} target="_blank" rel="noreferrer">Visit live site <span>↗</span></a>}</div></header>
     <dl className="work-record-meta"><div><dt>Role</dt><dd>{project.role}</dd></div><div><dt>Period</dt><dd>{project.period}</dd></div><div><dt>Organization</dt><dd>{project.organization}</dd></div></dl>
     <section className="work-record-section"><p className="work-eyebrow">01 / Evidence &amp; outcomes</p><h2>What the work demonstrates.</h2><ul>{(project.impact || [project.description]).map(item => <li key={item}>{item}</li>)}</ul></section>
-    {project.slug === "utopia-vinyl" && <><section className="work-record-section"><p className="work-eyebrow">02 / Design decisions</p><h2>Make the work easier for both sides.</h2><div className="work-decision-grid"><article><h3>Design for the seller</h3><p>Larger controls, photo previews, manual review, and on-demand assistance support a repeatable listing routine.</p></article><article><h3>Help buyers decide</h3><p>Record photography, edition and condition details, guest checkout, and a persistent cart reduce uncertainty before an order.</p></article><article><h3>Report results clearly</h3><p>Paid and awaiting-payment orders stay separate. Dated figures and scope notes make the evidence easier to assess.</p></article></div></section><section className="work-record-section"><p className="work-eyebrow">03 / Documentation history</p><h2>Latest published updates.</h2><p className="work-record-date">November 11, 2026 · Portfolio documentation</p><ol className="work-change-list">{changes.map(([title,body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol></section></>}
     {project.sourceUrl && <a className="work-action" href={project.sourceUrl} target="_blank" rel="noreferrer">{project.sourceLabel || "View supporting material"} <span>↗</span></a>}
   </main>;
 }

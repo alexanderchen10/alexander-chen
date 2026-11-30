@@ -8,7 +8,7 @@
   color: var(--flow-ink);
 }
 
-.studio-work-shell :is(.utopia-page, .gta-case) :is(h1, h2, h3) {
+.studio-work-shell :is(.utopia-page.project-presentation, .gta-case) :is(h1, h2, h3) {
   font-family: var(--studio-title);
   font-weight: 500;
 }

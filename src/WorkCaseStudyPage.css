@@ -530,3 +530,31 @@ dl.work-case-metrics,
     transition: none;
   }
 }
+
+.work-case-hero-logo-dark {
+  background: radial-gradient(
+    ellipse var(--brand-cast-width) calc(var(--brand-art-end) * .85) at 50% calc((var(--brand-art-top) + var(--brand-art-end)) / 2),
+    var(--brand-tint),
+    #211a38 64%,
+    var(--work-case-bg)
+  );
+}
+
+.utopia-editorial-demo video {
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0e0c14;
+}
+
+.utopia-editorial-chapter > :not(:first-child) {
+  margin-block-start: clamp(18px, 2.8vw, 36px);
+}
+
+.utopia-editorial-chapter .work-case-metrics dt {
+  font: 650 clamp(28px, 3.4vw, 51px)/1.12 var(--work-case-title);
+  letter-spacing: -.04em;
+}
+
+.utopia-editorial-body > .work-case-links {
+  padding-inline-start: 1.25em;
+}
