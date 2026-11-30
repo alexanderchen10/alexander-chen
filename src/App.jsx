@@ -8,7 +8,7 @@ import GreetingAvatar from "./GreetingAvatar";
 import FlowDraftHome from "./FlowDraftHome";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { about, aoStudioProjectSlugs, playgroundItems, profile, utopiaMetrics, utopiaLifetimeTotals, workProjects } from "./data";
+import { about, aoStudioClientProjectSlugs, aoStudioProjectSlugs, playgroundItems, profile, utopiaMetrics, utopiaLifetimeTotals, workProjects } from "./data";
 import AlexLifeGame from "./AlexLifeGame";
 import GtaEmailCaseStudy from "./GtaEmailCaseStudy";
 import YouTubeBanner from "./YouTubeBanner";
@@ -1347,7 +1347,7 @@ function HomeEducation() {
 
 function HomeProjects({ navigate }) {
   const utopia = workProjects.find(project => project.slug === "utopia-vinyl");
-  const clientCases = aoStudioProjectSlugs.map(slug => workProjects.find(project => project.slug === slug)).filter(Boolean);
+  const clientCases = aoStudioClientProjectSlugs.map(slug => workProjects.find(project => project.slug === slug)).filter(Boolean);
   return <section id="work" className="portfolio-section home-work-section" aria-labelledby="home-projects-title">
     <div className="home-work-heading"><h2 id="home-projects-title">Selected <span>work</span></h2><p>Digital products, creative production, and the thinking behind the work.</p><a id="home-project-collection" className="project-live-button" href={routeHref("work")} style={{ padding: "14px 24px", borderRadius: "999px", background: "var(--tech-navy)", color: "#fff", display: "inline-flex", alignItems: "center", gap: "12px", minHeight: "48px" }}>Projects catalogue <Arrow /></a></div>
     <div className="home-project-features reveal">

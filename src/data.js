@@ -327,7 +327,8 @@ const icffSubprojects = [
   },
 ];
 
-export const aoStudioProjectSlugs = ["corcoran-oakville-grand-opening", "icff-lavazza-inclucity", "123dentist", "veerah"];
+export const aoStudioClientProjectSlugs = ["corcoran-oakville-grand-opening", "icff-lavazza-inclucity", "123dentist", "veerah"];
+export const aoStudioProjectSlugs = [...aoStudioClientProjectSlugs, "chennyvisuals"];
 
 // Verified against the signed-in Sales & Traffic and Orders dashboards.
 // Current valid order totals include awaiting payment. Paid and traffic metrics
@@ -2095,7 +2096,7 @@ export const about = {
     },
     {
       organization: "AO Studio Ltd.",
-      projectSlugs: aoStudioProjectSlugs,
+      projectSlugs: aoStudioClientProjectSlugs,
       location: "Toronto, Canada",
       badge: "AO",
       role: "Founder & Creative Marketing Consultant",

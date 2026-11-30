@@ -27,8 +27,7 @@ const employmentByProject = new Map(about.experience.flatMap(experience =>
 ));
 
 export const workExperienceProjects = projectLogRecords.filter(project =>
-  !aoStudioProjectSlugs.includes(project.slug)
-  && (employmentByProject.has(project.slug) || project.slug === "chennyvisuals"),
+  !aoStudioProjectSlugs.includes(project.slug) && employmentByProject.has(project.slug),
 );
 
 export function isOngoing(item) {
