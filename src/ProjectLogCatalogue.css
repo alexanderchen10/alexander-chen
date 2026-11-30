@@ -278,8 +278,7 @@
 }
 
 .catalogue-filter-trigger,
-.catalogue-filter-panel button,
-.catalogue-filter-panel a {
+.catalogue-filter-panel button {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -347,8 +346,7 @@
   text-transform: uppercase;
 }
 
-.catalogue-filter-panel button,
-.catalogue-filter-panel a {
+.catalogue-filter-panel button {
   width: 100%;
   padding: 6px 9px;
   border: 0;
@@ -364,18 +362,13 @@
   color: var(--catalogue-ink);
 }
 
-.catalogue-filter-panel :is(button, a):hover {
+.catalogue-filter-panel button:hover {
   background: #b09af039;
   color: var(--catalogue-ink);
 }
 
-.catalogue-filter-panel .catalogue-option-count,
-.catalogue-filter-panel a {
+.catalogue-filter-panel .catalogue-option-count {
   font-size: 12px;
-}
-
-.catalogue-filter-panel a {
-  margin-top: 8px;
 }
 
 .catalogue-end {
@@ -400,7 +393,7 @@
   text-underline-offset: 3px;
 }
 
-.project-log-catalogue :is(.catalogue-tools button, .catalogue-filter-panel a, .catalogue-end a):focus-visible {
+.project-log-catalogue :is(.catalogue-tools button, .catalogue-end a):focus-visible {
   outline: 2px solid var(--catalogue-accent);
   outline-offset: 3px;
 }

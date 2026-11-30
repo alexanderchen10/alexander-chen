@@ -1,6 +1,7 @@
 import { workProjects } from './data.js';
 
 export const ORIGIN = 'https://alexanderchenworks.com';
+export const PROJECT_CATALOGUE_ROUTE = 'project-log';
 export const HOME_SECTIONS = [
   ['.home-hero, .draft-hero', 'hero', 'Introduction'],
   ['#home-collaborators', 'collaborators', 'Collaborators'],
@@ -14,8 +15,7 @@ export const HOME_SECTIONS = [
 export const routes = [];
 const add = (route, name, type, extra = {}) => routes.push({ route, page_path: route ? `/${route}` : '/', page_name: name, page_title: `${name} | Alexander Chen`, page_type: type, ...extra });
 add('', 'Home', 'home');
-add('work', 'Projects', 'catalogue');
-add('project-log', 'Project & Documentation Log', 'project_log');
+add(PROJECT_CATALOGUE_ROUTE, 'Project & Documentation Log', 'project_log');
 add('about', 'About', 'about');
 add('education', 'Education', 'education');
 add('ao-studio', 'AO Studio', 'studio');
@@ -47,8 +47,11 @@ export function normalizeRoute(value = '') {
   try { route = decodeURIComponent(route); } catch { return ''; }
   return route.toLowerCase();
 }
+export function canonicalRoute(route) {
+  return route === 'work' ? PROJECT_CATALOGUE_ROUTE : route;
+}
 export function resolvePage(value = '') {
-  const route = normalizeRoute(value);
+  const route = canonicalRoute(normalizeRoute(value));
   const known = routes.find(item => item.route === route);
   if (known) return known;
   // These are scroll anchors on the home document, never separate pages.

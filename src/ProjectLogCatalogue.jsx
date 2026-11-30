@@ -146,7 +146,6 @@ export function ProjectLogCatalogue({ projects, isOngoing, href }) {
               <span className="catalogue-option-count">{records.filter(option.matches).length}</span>
             </button>
           ))}
-          <a href={href("work")}>All projects <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <section className="catalogue-grid" aria-label="Project records">
@@ -167,7 +166,6 @@ export function ProjectLogCatalogue({ projects, isOngoing, href }) {
           <p>The problems, design decisions, and evidence behind each project.</p>
           <a href={href("project-log/utopia-vinyl")}>Utopia Vinyl · latest documentation Nov 11, 2026</a>
         </div>
-        <a href={href("work")}>All projects <span aria-hidden="true">↗</span></a>
       </footer>
     </main>
   );

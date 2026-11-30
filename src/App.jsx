@@ -1,6 +1,6 @@
 import { commitPage, trackPlayground } from "./analytics";
-import { normalizeRoute } from "./analyticsRoutes";
-import { ProjectsPage, ProjectLogPage } from "./ProjectsPage";
+import { canonicalRoute, normalizeRoute, PROJECT_CATALOGUE_ROUTE } from "./analyticsRoutes";
+import { ProjectLogPage } from "./ProjectsPage";
 import { WordDropHeading } from "./WordDropHeading";
 import SkillsSelector from "./SkillsSelector";
 import GreetingAvatar from "./GreetingAvatar";
@@ -34,7 +34,7 @@ import {
 const Arrow = ({ className }) => <span className={className} aria-hidden="true">↗</span>;
 const BASE_URL = import.meta.env.BASE_URL;
 
-const routeHref = (route = "") => `${BASE_URL}${route ? `#${route}` : ""}`;
+const routeHref = (route = "") => `${BASE_URL}${route ? `#${canonicalRoute(route)}` : ""}`;
 const assetHref = (href = "") => {
   if (/^https?:\/\//.test(href)) return href;
   return `${BASE_URL}${href.replace(/^\//, "")}`;
@@ -52,7 +52,7 @@ const detailFromRoute = (route) => {
   return null;
 };
 const pageFromRoute = (route) => {
-  if (route === "work" || route === "project-log" || route.startsWith("project-log/")) return route;
+  if (route === PROJECT_CATALOGUE_ROUTE || route.startsWith(`${PROJECT_CATALOGUE_ROUTE}/`)) return route;
   if (route === "about") return "about";
   if (route === "education") return "education";
   if (route === "ao-studio") return "ao-studio";
@@ -139,14 +139,18 @@ function useIcffHubActiveSection() {
 }
 
 function usePage() {
-  const readRoute = () => normalizeRoute(window.location.hash);
+  const readRoute = () => canonicalRoute(normalizeRoute(window.location.hash));
   const readPage = () => pageFromRoute(readRoute());
   const [route, setRoute] = useState(readRoute);
   const [page, setPage] = useState(readPage);
 
   useEffect(() => {
     const syncRoute = () => {
-      const currentRoute = readRoute();
+      const requestedRoute = normalizeRoute(window.location.hash);
+      const currentRoute = canonicalRoute(requestedRoute);
+      if (currentRoute !== requestedRoute) {
+        window.history.replaceState(window.history.state, "", `#${currentRoute}`);
+      }
       const nextPage = pageFromRoute(currentRoute);
       setRoute(currentRoute);
       setPage(nextPage);
@@ -172,7 +176,7 @@ function usePage() {
   const navigate = (event, destination, anchor) => {
     event?.preventDefault();
     const standaloneRoutes = { "/about": "about", "/ao-studio": "ao-studio", "/playground": "playground" };
-    const route = standaloneRoutes[destination] || anchor || "";
+    const route = canonicalRoute(standaloneRoutes[destination] || anchor || "");
     const nextPage = pageFromRoute(route);
 
     window.history.pushState({}, "", routeHref(route));
@@ -366,7 +370,7 @@ function AvailabilityBadge() {
 
 const portfolioNavigation = [
   { id: "about", label: "About", links: [{ label: "About Alex", route: "about" }, { label: "Education", route: "education" }] },
-  { id: "experience", label: "Experience", links: [{ label: "Work", route: "experience" }, { label: "See Index", route: "work" }] },
+  { id: "experience", label: "Experience", links: [{ label: "Work", route: "experience" }, { label: "Project catalogue", route: PROJECT_CATALOGUE_ROUTE }] },
   { id: "projects", label: "Projects", links: [{ label: "AO Studios", route: "ao-studio" }, { label: "Utopia Vinyl", route: "project/utopia-vinyl" }] },
 ];
 
@@ -4150,7 +4154,7 @@ export default function App() {
     ? photographySessions.find((album) => page === `playground/photography/${album.id}`)
     : null;
   const isPlayground = page.startsWith("playground");
-  const isStudioWork = Boolean(selectedProject) || ["work", "ao-studio", "about", "education"].includes(page) || page.startsWith("project-log");
+  const isStudioWork = Boolean(selectedProject) || ["ao-studio", "about", "education"].includes(page) || page.startsWith("project-log");
   const isEditorialPlayground = isPlayground && !["playground/alexs-life", "playground/alexs-life-hifi"].includes(page);
   const isIcffGallery = selectedProject?.slug === "icff-distillery-opening-night-2025";
   const isIcffHub = selectedProject?.slug === "icff-lavazza-inclucity" && selectedProject.caseStudyVariant !== "structured";
@@ -4191,9 +4195,7 @@ export default function App() {
     <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${isStudioWork ? " studio-work-shell" : ""}${isEditorialPlayground ? " portfolio-playground-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}`}>
       {!isPlayground && !isStudioWork && <><div className="page-fade page-fade-top" /><div className="page-fade page-fade-bottom" /></>}
       {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} />}
-      {page === "work" ? (
-        <ProjectsPage Media={ProjectVisual} />
-      ) : page.startsWith("project-log") ? (
+      {page.startsWith("project-log") ? (
         <ProjectLogPage key={page} slug={page.split("/")[1]} />
       ) : page === "education" ? (
         <EducationPage />
