@@ -1,7 +1,10 @@
+import { WordDropHeading } from "./WordDropHeading";
+
 export function ProjectHero({
   id,
   title,
   titleId,
+  animateTitle = false,
   eyebrow,
   status,
   description,
@@ -44,7 +47,7 @@ export function ProjectHero({
           </a>
         )}
         {(eyebrow || status) && <p className="project-presentation-eyebrow">{status && <span className="case-study-status">{status}</span>}{eyebrow}</p>}
-        <h1 id={titleId}>{title}</h1>
+        {animateTitle ? <WordDropHeading id={titleId}>{title}</WordDropHeading> : <h1 id={titleId}>{title}</h1>}
         {description && <div className="case-study-intro">{description}</div>}
         {publishedArticle && (
           <p className="project-presentation-publication-meta">

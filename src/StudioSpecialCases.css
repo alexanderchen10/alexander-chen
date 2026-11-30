@@ -1,0 +1,453 @@
+/* Utopia Vinyl and GTA Imaging share the studio frame around their custom content. */
+.studio-work-shell :is(.utopia-page, .gta-case).project-presentation {
+  --project-gutter: var(--studio-gutter);
+  --project-section-space: clamp(64px, 8vw, 128px);
+  --project-heading-size: clamp(34px, 4.5vw, 66px);
+  padding: 0 0 clamp(56px, 7vw, 100px);
+  background: var(--studio-base);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) :is(h1, h2, h3) {
+  font-family: var(--studio-title);
+  font-weight: 500;
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero {
+  min-height: 460px;
+  border: 1px solid var(--flow-line);
+  border-radius: var(--portfolio-radius);
+  background: var(--studio-surface);
+  color: var(--flow-ink);
+  box-shadow: var(--portfolio-shadow);
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero .project-presentation-hero-media {
+  min-height: 460px;
+  background: var(--studio-base);
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero-media::after {
+  background: none;
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero .project-presentation-hero-copy {
+  padding: clamp(30px, 4.8vw, 82px);
+  background: linear-gradient(145deg, var(--studio-surface) 62%, var(--portfolio-wash));
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero-copy h1 {
+  color: var(--flow-ink);
+  font-size: clamp(42px, 5.2vw, 78px);
+  letter-spacing: -.065em;
+}
+
+.studio-work-shell .gta-case .project-presentation-hero-copy h1 {
+  font-size: clamp(36px, 4.25vw, 66px);
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) :is(.case-study-back, .case-study-intro) {
+  color: var(--flow-muted);
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) :is(.project-presentation-eyebrow, .case-study-status, .project-presentation-meta dt) {
+  color: var(--flow-accent);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.studio-work-shell .utopia-page .case-study-status {
+  border-color: var(--flow-line);
+  border-radius: 100vmax;
+  background: transparent;
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-actions :is(a, button) {
+  border-color: var(--flow-line);
+  border-radius: 100vmax;
+  color: var(--flow-ink);
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-actions :is(a, button):is(:first-child, :hover) {
+  border-color: var(--flow-accent);
+  background: var(--flow-accent);
+  color: var(--studio-base);
+}
+
+.studio-work-shell :is(.utopia-page, .gta-case) :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--flow-accent);
+  outline-offset: 4px;
+}
+
+/* Frame the newsletter in full and leave the storefront demo playable in the hero. */
+.studio-work-shell .gta-case #gta-overview .project-presentation-hero-media img {
+  object-fit: contain;
+  object-position: center;
+  padding: clamp(16px, 3.1vw, 44px);
+}
+
+.studio-work-shell .utopia-page .project-presentation-hero .project-presentation-hero-media:has(> .utopia-hero-media) {
+  display: grid;
+  align-items: center;
+  height: auto;
+}
+
+.studio-work-shell .utopia-page .project-presentation-hero-media > .utopia-hero-media {
+  position: static;
+  height: auto;
+  padding: clamp(16px, 3vw, 44px);
+  background: radial-gradient(ellipse at 25% 50%, var(--portfolio-wash), var(--studio-base) 75%);
+}
+
+.studio-work-shell .utopia-page .utopia-storefront-preview {
+  border-color: var(--flow-line);
+  border-radius: var(--portfolio-media-radius);
+  background: var(--studio-surface);
+  box-shadow: var(--portfolio-shadow);
+}
+
+.studio-work-shell .utopia-page .utopia-storefront-bar {
+  border-color: var(--flow-line);
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .utopia-page .utopia-storefront-bar i {
+  background: var(--flow-muted);
+}
+
+.studio-work-shell .utopia-page .utopia-hero-media-caption,
+.studio-work-shell .utopia-page .utopia-hero-media-caption > span:first-child {
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .utopia-page .utopia-demo-toggle {
+  border-color: var(--flow-line);
+  border-radius: 100vmax;
+  background: var(--studio-surface);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .utopia-page .utopia-demo-toggle:is(:hover, :focus-visible) {
+  background: var(--flow-accent);
+  color: var(--studio-base);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-origin, .utopia-outcome, .utopia-scene) {
+  border-top: 1px solid var(--flow-line);
+  border-radius: 0;
+  background: var(--studio-base);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .utopia-page .utopia-origin {
+  margin-top: 0;
+  padding-inline: var(--project-gutter);
+  border-top: 0;
+}
+
+.studio-work-shell .utopia-page :is(.utopia-origin h2, .utopia-scene h2, .utopia-outcome h2) {
+  font-size: var(--project-heading-size);
+  letter-spacing: -.06em;
+}
+
+.studio-work-shell .utopia-page :is(.utopia-origin > p, .utopia-origin dt, .utopia-scene-kicker, .utopia-outcome-copy > p:first-child) {
+  color: var(--flow-accent);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.studio-work-shell .utopia-page :is(.utopia-origin dl, .utopia-origin dl div, .utopia-metrics, .utopia-metrics div) {
+  border-color: var(--flow-line);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-origin > div p, .utopia-origin dd, .utopia-scene-body, .utopia-scene-copy li, .utopia-metrics dd, .utopia-results-source, .utopia-outcome-copy > p:not(:first-child)) {
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .utopia-page .utopia-scene-sticky {
+  padding-inline: var(--project-gutter);
+}
+
+.studio-work-shell .utopia-page .utopia-scene-sticky::before {
+  background: var(--flow-line);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-scene-kicker > span, .utopia-scene-copy li) {
+  border-color: var(--flow-line);
+  border-radius: 0;
+}
+
+.studio-work-shell .utopia-page .utopia-report-frame {
+  border: 1px solid var(--flow-line);
+  border-radius: var(--portfolio-media-radius);
+  background: var(--studio-surface);
+  box-shadow: none;
+}
+
+.studio-work-shell .utopia-page .utopia-report-frame img {
+  border-radius: 0;
+  background: #f4f5f6;
+}
+
+.studio-work-shell .utopia-page :is(.utopia-report-bar, .utopia-report-frame figcaption) {
+  border-color: var(--flow-line);
+  color: var(--flow-muted);
+  font-size: 10px;
+}
+
+.studio-work-shell .utopia-page :is(.utopia-report-frame figcaption span, .utopia-metrics dt, .utopia-outcome-actions a:first-child) {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .utopia-page .utopia-outcome {
+  padding: clamp(58px, 8vw, 120px) var(--project-gutter);
+}
+
+.studio-work-shell .utopia-page .utopia-outcome::before {
+  background: radial-gradient(ellipse at 0% 100%, var(--portfolio-wash), transparent 55%);
+}
+
+.studio-work-shell .utopia-page .utopia-outcome-actions a {
+  border-color: var(--flow-line);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .utopia-page > .mobile-footer {
+  margin: 0;
+  padding-inline: var(--project-gutter);
+  border-top: 1px solid var(--flow-line);
+  background: var(--studio-base);
+  color: var(--flow-muted);
+}
+
+/* Keep data, timeline, and checkout controls legible within their evidence frames. */
+.studio-work-shell .utopia-page :is(.utopia-process-timeline, .utopia-buyer-journey, .utopia-results-graphic, .utopia-sales-chart) {
+  border-color: var(--flow-line);
+  border-radius: 0;
+  background: var(--studio-surface);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .utopia-page .utopia-sales-chart {
+  --sales-chart-purple: var(--flow-accent);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-process-heading > p, .utopia-process-decisions > div:last-child dt, .utopia-process-hint span, .utopia-process-detail-index, .utopia-buyer-journey-heading > p:first-child, .utopia-results-eyebrow, .utopia-results-grid dt, .utopia-sales-chart-eyebrow, .utopia-sales-chart-summary strong) {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-process-decisions dt, .utopia-process-reason, .utopia-process-hint, .utopia-process-step, .utopia-process-detail p, .utopia-buyer-journey-heading > p:last-child, .utopia-buyer-journey-steps p, .utopia-buyer-checkout-choices span, .utopia-buyer-journey-note, .utopia-results-period, .utopia-results-grid dd, .utopia-results-definition, .utopia-results-graphic-source, .utopia-sales-chart figcaption > p:last-child, .utopia-sales-chart-summary span, .utopia-sales-chart-note) {
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-process-decisions > div, .utopia-buyer-journey-steps > li, .utopia-results-grid, .utopia-results-grid > div + div) {
+  border-color: var(--flow-line);
+}
+
+.studio-work-shell .utopia-page .utopia-process-track::before {
+  background: var(--flow-line);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-process-track::after, .utopia-buyer-journey-steps > li::before) {
+  background: var(--flow-accent);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-process-number, .utopia-buyer-step-number, .utopia-sales-snapshot-controls button) {
+  border-color: var(--flow-line);
+  background: var(--studio-base);
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-process-step[aria-pressed="true"] .utopia-process-number, .utopia-buyer-journey-steps > li.is-active .utopia-buyer-step-number) {
+  border-color: var(--flow-accent);
+  background: var(--flow-accent);
+  color: var(--studio-base);
+}
+
+.studio-work-shell .utopia-page .utopia-process-step:is([aria-pressed="true"], :hover, :focus-visible) > span:last-child,
+.studio-work-shell .utopia-page .utopia-buyer-journey-steps > li.is-active h4 {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-process-detail, .utopia-buyer-checkout-choices > div, .utopia-buyer-journey-note, .utopia-buyer-journey-steps > li.is-active, .utopia-sales-snapshot-controls button[aria-pressed="true"]) {
+  border-color: var(--flow-line);
+  border-radius: 0;
+  background: var(--portfolio-wash);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-process-detail strong, .utopia-sales-snapshot-controls button strong) {
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .utopia-page .utopia-sales-snapshot-controls button {
+  border-radius: 0;
+}
+
+.studio-work-shell .utopia-page .utopia-sales-snapshot-controls button:is([aria-pressed="true"], :hover) {
+  border-color: var(--flow-accent);
+}
+
+.studio-work-shell .utopia-page .utopia-sales-chart svg text {
+  fill: var(--flow-muted);
+}
+
+.studio-work-shell .utopia-page :is(.utopia-sales-gridline, .utopia-sales-active-guide) {
+  stroke: var(--flow-line);
+}
+
+.studio-work-shell .utopia-page .utopia-sales-point {
+  stroke: var(--studio-surface);
+}
+
+.studio-work-shell .utopia-page .utopia-sales-point-halo {
+  fill: color-mix(in srgb, var(--flow-accent) 20%, transparent);
+}
+
+/* The email frames preserve their original designs. Controls and comparisons share the shell. */
+.studio-work-shell .gta-case .project-presentation-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-color: var(--flow-line);
+}
+
+.studio-work-shell .gta-case .project-presentation-meta dd,
+.studio-work-shell .gta-case :is(.gta-small, .gta-highlights span, .gta-countups small, .gta-walkthrough figcaption small, .gta-walkthrough > p, .gta-lift > span, .gta-axis-ticks, .gta-endpoints small, .gta-comparison-scrub > span, caption, td, .gta-context-strip p, .gta-learning-grid p, section > p:not(.gta-kicker)) {
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .gta-case :is(.gta-live-label, .gta-kicker, .gta-text-button, .gta-countups strong, .gta-lift > strong, .gta-endpoints > span, .gta-walkthrough figcaption > span, .gta-product-detail a, .gta-method a, .gta-chapter-links a) {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .gta-case .gta-live-label > span {
+  background: var(--flow-accent);
+}
+
+.studio-work-shell .gta-case :is(.gta-highlights, .gta-chapter-links, .gta-context-strip > div, .gta-email-window, .gta-endpoints, .gta-method, td, th) {
+  border-color: var(--flow-line);
+}
+
+.studio-work-shell .gta-case :is(.gta-context-strip > div, .gta-walkthrough, .gta-story-chart, thead) {
+  border-color: var(--flow-line);
+  border-radius: 0;
+  background: var(--studio-surface);
+}
+
+.studio-work-shell .gta-case .gta-story-chart {
+  padding: clamp(18px, 4vw, 48px);
+}
+
+.studio-work-shell .gta-case .gta-dot-axis,
+.studio-work-shell .gta-case .gta-product-track {
+  background: var(--flow-line);
+}
+
+.studio-work-shell .gta-case .gta-dot-baseline {
+  border-color: var(--flow-muted);
+  background: var(--studio-surface);
+}
+
+.studio-work-shell .gta-case .gta-dot-current,
+.studio-work-shell .gta-case .gta-dot-connector,
+.studio-work-shell .gta-case .gta-product-track > span {
+  border-color: var(--flow-accent);
+  background: var(--flow-accent);
+}
+
+.studio-work-shell .gta-case .gta-dot-current {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--flow-accent) 16%, transparent);
+}
+
+.studio-work-shell .gta-case :is(.gta-controls button, .gta-products button, .gta-play-controls button, .gta-comparison-scrub button) {
+  min-height: 44px;
+  border-color: var(--flow-line);
+  border-radius: 0;
+  background: var(--studio-base);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .gta-case :is(.gta-controls button, .gta-products button, .gta-play-controls button, .gta-comparison-scrub button):hover {
+  border-color: var(--flow-accent);
+}
+
+.studio-work-shell .gta-case .gta-controls button[aria-pressed="true"] {
+  border-color: var(--flow-accent);
+  background: var(--flow-accent);
+  color: var(--studio-base);
+}
+
+.studio-work-shell .gta-case .gta-products button[aria-pressed="true"] {
+  border-color: var(--flow-accent);
+  background: var(--portfolio-wash);
+}
+
+.studio-work-shell .gta-case :is(.gta-play-controls, .gta-comparison-scrub) input {
+  min-width: 32px;
+  accent-color: var(--flow-accent);
+}
+
+@media (max-width: 900px) {
+  .studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero {
+    min-height: 0;
+  }
+
+  .studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero .project-presentation-hero-media {
+    min-height: 0;
+  }
+
+  .studio-work-shell .gta-case .project-presentation-hero .project-presentation-hero-media {
+    height: clamp(280px, 72vw, 390px);
+  }
+}
+
+@media (max-width: 809px) {
+  .studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero .project-presentation-hero-copy {
+    padding: 30px var(--project-gutter) 40px;
+  }
+
+  .studio-work-shell :is(.utopia-page, .gta-case) .project-presentation-hero-copy h1 {
+    font-size: clamp(38px, 10.5vw, 62px);
+  }
+
+  .studio-work-shell .gta-case .project-presentation-hero-copy h1 {
+    font-size: clamp(32px, 8.8vw, 52px);
+  }
+
+  .studio-work-shell .utopia-page .utopia-origin {
+    padding-block: 64px;
+  }
+
+  .studio-work-shell .gta-case .gta-countups strong {
+    font-size: clamp(26px, 7vw, 44px);
+  }
+
+  .studio-work-shell .gta-case .gta-products button {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+
+  .studio-work-shell .gta-case .gta-products button > span:first-child {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 420px) {
+  .studio-work-shell .gta-case .project-presentation-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-work-shell .gta-case .gta-story-heading h3 {
+    font-size: clamp(38px, 13vw, 62px);
+  }
+
+  .studio-work-shell .gta-case .gta-lift > strong {
+    font-size: clamp(23px, 8vw, 32px);
+  }
+
+  .studio-work-shell .gta-case .gta-products button {
+    padding: 14px;
+  }
+
+  .studio-work-shell .gta-case .gta-products button[aria-pressed="true"] {
+    padding: 13px;
+  }
+}

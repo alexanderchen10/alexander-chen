@@ -1,0 +1,380 @@
+/* Shared editorial framing only. Interactive scenes and photo viewers keep their own styling. */
+.portfolio-playground-shell {
+  min-height: 100svh;
+  background: var(--studio-base);
+  color: var(--flow-ink);
+}
+
+.portfolio-playground-shell .playground-page {
+  background: var(--studio-base);
+  color: var(--flow-ink);
+}
+
+.portfolio-playground-shell .playground-nav {
+  gap: clamp(16px, 2vw, 32px);
+  padding-inline: var(--studio-gutter);
+  border-bottom-color: var(--flow-line);
+  background: color-mix(in srgb, var(--studio-base) 96%, transparent);
+  color: var(--flow-ink);
+  box-shadow: none;
+}
+
+.portfolio-playground-shell .playground-nav-brand {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--flow-ink);
+  font-family: var(--studio-title);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.portfolio-playground-shell .playground-nav .numbered-links {
+  gap: clamp(12px, 1.65vw, 25px);
+}
+
+.portfolio-playground-shell .playground-nav nav a {
+  min-height: 44px;
+  align-items: center;
+  color: var(--flow-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.portfolio-playground-shell .playground-nav nav a > span:first-child {
+  color: var(--flow-accent);
+  font-size: 9px;
+}
+
+.portfolio-playground-shell .playground-nav .numbered-links a > span:last-child {
+  display: inline;
+}
+
+.portfolio-playground-shell .playground-nav :is(a:hover, a.active) {
+  color: var(--flow-accent);
+}
+
+.portfolio-playground-shell .playground-nav-meta {
+  gap: 18px;
+  color: var(--flow-muted);
+  font-size: 10px;
+}
+
+.portfolio-playground-shell .playground-nav .navigation-beam {
+  display: none;
+}
+
+.portfolio-playground-shell :is(.playground-nav a, .photography-back, .photography-album-page-header > a, .fa-back, .fa-scroll-link):focus-visible {
+  outline: 2px solid var(--flow-accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* The archive headers use the same paper, ink, title face, and spacing as About. */
+.portfolio-playground-shell :is(.photography-hero, .fa-hero) {
+  min-height: 0;
+  gap: clamp(28px, 5vw, 80px);
+  padding: clamp(38px, 6vw, 92px) var(--studio-gutter) clamp(48px, 7vw, 108px);
+  border-bottom: 1px solid var(--flow-line);
+  background: var(--studio-base);
+  color: var(--flow-ink);
+}
+
+.portfolio-playground-shell .photography-hero::after,
+.portfolio-playground-shell .fa-hero::before {
+  display: none;
+}
+
+.portfolio-playground-shell :is(.photography-hero-copy, .fa-hero-copy) {
+  color: var(--flow-ink);
+}
+
+.portfolio-playground-shell :is(.photography-back, .fa-back, .photography-album-page-header > a) {
+  min-height: 44px;
+  align-items: center;
+  margin-bottom: clamp(36px, 5vw, 72px);
+  color: var(--flow-muted);
+  font-size: 13px;
+}
+
+.portfolio-playground-shell :is(.photography-back, .fa-back, .photography-album-page-header > a):is(:hover, :focus-visible) {
+  color: var(--flow-accent);
+}
+
+.portfolio-playground-shell :is(.photography-kicker, .fa-eyebrow, .photography-album-page-header > p, .photography-archive-intro > p, .fa-section-heading > p) {
+  color: var(--flow-accent);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.5;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.portfolio-playground-shell :is(.photography-hero h1, .fa-hero h1, .photography-album-page-header h1) {
+  max-width: 16ch;
+  margin-top: 18px;
+  color: var(--flow-ink);
+  font-family: var(--studio-title);
+  font-size: clamp(42px, 6.5vw, 102px);
+  font-weight: 520;
+  line-height: .96;
+  letter-spacing: -.065em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.portfolio-playground-shell :is(.photography-lede, .fa-lede) {
+  max-width: 52ch;
+  margin-top: 28px;
+  color: var(--flow-muted);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.65;
+  letter-spacing: -.015em;
+}
+
+.portfolio-playground-shell .photography-meta {
+  flex-wrap: wrap;
+  color: var(--flow-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.portfolio-playground-shell :is(.photography-camera-stage > span, .fa-hero-plane > span) {
+  color: var(--flow-muted);
+  font-size: 11px;
+}
+
+.portfolio-playground-shell .fa-scroll-link {
+  min-height: 44px;
+  border-color: var(--flow-line);
+  color: var(--flow-accent);
+  font-size: 14px;
+}
+
+.portfolio-playground-shell .fa-scroll-link:is(:hover, :focus-visible) {
+  border-color: var(--flow-accent);
+  color: var(--flow-ink);
+}
+
+/* Light editorial surfaces surround the existing media and their controls. */
+.portfolio-playground-shell :is(.photography-archive-intro, .photography-session-grid, .photography-album-page-brief, .fa-stats, .fa-map, .fa-journal) {
+  padding-inline: var(--studio-gutter);
+  background: var(--studio-base);
+  color: var(--flow-ink);
+}
+
+.portfolio-playground-shell :is(.photography-archive-intro, .photography-album-page-brief, .fa-stats, .fa-map, .fa-journal) {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.portfolio-playground-shell :is(.photography-archive-intro h2, .fa-section-heading h2) {
+  color: var(--flow-ink);
+  font-family: var(--studio-title);
+  font-size: clamp(34px, 4.8vw, 70px);
+  font-weight: 520;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  text-wrap: pretty;
+}
+
+.portfolio-playground-shell :is(.photography-archive-intro div > p, .fa-section-heading div > p) {
+  color: var(--flow-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  opacity: 1;
+}
+
+.portfolio-playground-shell .photography-session-card {
+  border-color: var(--flow-line);
+  color: var(--flow-ink);
+}
+
+.portfolio-playground-shell .photography-session-copy h3 {
+  font-family: var(--studio-title);
+  font-size: clamp(25px, 2.35vw, 36px);
+  font-weight: 520;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.portfolio-playground-shell .photography-session-copy > span,
+.portfolio-playground-shell .photography-session-copy :is(p, small) {
+  color: var(--flow-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.portfolio-playground-shell .photography-session-copy i {
+  border-color: var(--flow-line);
+}
+
+.portfolio-playground-shell .photography-session-card:is(:hover, :focus-visible) .photography-session-copy i {
+  background: var(--flow-accent);
+  color: var(--studio-surface);
+}
+
+.portfolio-playground-shell .photography-album-page-header {
+  padding: clamp(38px, 6vw, 92px) var(--studio-gutter) clamp(42px, 6vw, 88px);
+}
+
+.portfolio-playground-shell .photography-album-page-header div {
+  border-color: var(--flow-line);
+  color: var(--flow-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.portfolio-playground-shell :is(.photography-album-slideshow, .photography-full-album) {
+  padding-inline: var(--studio-gutter);
+}
+
+.portfolio-playground-shell :is(.photography-slideshow-controls, .photography-full-album figcaption) {
+  color: var(--flow-muted);
+  font-size: 11px;
+}
+
+.portfolio-playground-shell :is(.photography-slideshow-controls button, .photography-open-album, .photography-open-album i) {
+  border-color: var(--flow-line);
+  color: var(--flow-ink);
+}
+
+.portfolio-playground-shell .photography-open-album {
+  font-family: var(--studio-title);
+  letter-spacing: -.035em;
+}
+
+.portfolio-playground-shell .photography-slideshow-controls button:is(:hover, :focus-visible),
+.portfolio-playground-shell .photography-open-album:is(:hover, :focus-visible) i {
+  background: var(--flow-accent);
+  color: var(--studio-surface);
+}
+
+.portfolio-playground-shell .photography-album-page-brief {
+  border-top: 1px solid var(--flow-line);
+}
+
+.portfolio-playground-shell .photography-album-page-brief span {
+  color: var(--flow-accent);
+  font-size: 11px;
+  letter-spacing: .09em;
+}
+
+.portfolio-playground-shell .photography-album-page-brief p {
+  color: var(--flow-muted);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.65;
+}
+
+.portfolio-playground-shell :is(.fa-stats, .fa-journal) {
+  border-top: 1px solid var(--flow-line);
+}
+
+.portfolio-playground-shell .fa-stat-grid,
+.portfolio-playground-shell .fa-stat-grid > div {
+  border-color: var(--flow-line);
+}
+
+.portfolio-playground-shell .fa-stat-grid dt {
+  color: var(--flow-muted);
+}
+
+.portfolio-playground-shell .fa-stat-grid dd {
+  color: var(--flow-ink);
+  font-family: var(--studio-title);
+}
+
+.portfolio-playground-shell .fa-route-map figcaption {
+  color: var(--flow-muted);
+}
+
+.portfolio-playground-shell .fa-destination-list li {
+  border-color: var(--flow-line);
+  color: var(--flow-muted);
+}
+
+.portfolio-playground-shell .fa-destination-list li:hover {
+  border-color: var(--flow-accent);
+  color: var(--flow-accent);
+}
+
+.portfolio-playground-shell :is(.fa-memory-list, .fa-memory, .fa-memory-details) {
+  border-color: var(--flow-line);
+}
+
+.portfolio-playground-shell .fa-memory-copy h3 {
+  color: var(--flow-ink);
+  font-family: var(--studio-title);
+  font-weight: 520;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+
+.portfolio-playground-shell :is(.fa-memory-copy > span, .fa-memory-strengths, .fa-memory-details dt) {
+  color: var(--flow-accent);
+}
+
+.portfolio-playground-shell :is(.fa-memory-summary, .fa-memory-details dd) {
+  color: var(--flow-muted);
+}
+
+@media (max-width: 1200px) {
+  .portfolio-playground-shell .playground-nav {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .portfolio-playground-shell .playground-nav > nav {
+    justify-self: end;
+  }
+
+  .portfolio-playground-shell .playground-nav-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 809px) {
+  .portfolio-playground-shell :is(.photography-hero, .fa-hero) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-playground-shell :is(.photography-hero h1, .fa-hero h1, .photography-album-page-header h1) {
+    font-size: clamp(42px, 11vw, 68px);
+  }
+
+  .portfolio-playground-shell :is(.photography-archive-intro h2, .fa-section-heading h2) {
+    font-size: clamp(34px, 9vw, 54px);
+  }
+
+  .portfolio-playground-shell .photography-slideshow-image {
+    width: 100%;
+    margin-left: 0;
+    border-radius: var(--portfolio-radius);
+  }
+
+  .portfolio-playground-shell .fa-route-map {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .portfolio-playground-shell .fa-route-map figcaption {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .portfolio-playground-shell .playground-nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 8px;
+  }
+
+  .portfolio-playground-shell .playground-nav > nav {
+    width: 100%;
+    justify-self: start;
+  }
+
+  .portfolio-playground-shell .playground-nav .numbered-links {
+    justify-content: flex-start;
+    gap: 0 18px;
+  }
+}

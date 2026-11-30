@@ -1,0 +1,533 @@
+.studio-work-shell :is(.work-index, .ao-studio-page, .about-page) {
+  --ink: var(--flow-ink);
+  --ink-80: var(--flow-ink);
+  --ink-65: var(--flow-muted);
+  --ink-50: var(--flow-muted);
+  --ink-40: var(--flow-muted);
+  --ink-08: var(--flow-line);
+  --tech-purple: var(--flow-accent);
+  --paper: var(--studio-base);
+  width: min(1600px, 100%);
+  max-width: none;
+  margin-inline: auto;
+  color: var(--flow-ink);
+}
+
+.studio-work-shell :is(.work-index, .ao-studio-page, .about-page) :is(a, button):focus-visible {
+  outline: 2px solid var(--flow-accent);
+  outline-offset: 5px;
+}
+
+.studio-work-shell .mobile-footer {
+  color: var(--flow-muted);
+  border-color: var(--flow-line);
+}
+
+/* The same quiet chapter rule continues below the shared navigation. */
+.studio-work-shell .grouped-topbar .project-progress-hud.scroll-progress-indicator {
+  background: var(--flow-line);
+}
+
+.studio-work-shell .project-presentation .project-presentation-hero {
+  width: min(1496px, calc(100% - 2 * var(--studio-gutter)));
+  margin: clamp(18px, 3vw, 42px) auto 0;
+}
+
+.studio-work-shell .project-presentation .project-presentation-hero-copy .case-study-back:is(:hover, :focus-visible) {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .education-page.main-content {
+  --ink: var(--flow-ink);
+  --ink-50: var(--flow-muted);
+  --tech-purple: var(--flow-accent);
+  max-width: 1600px;
+  padding: clamp(64px, 8vw, 116px) var(--studio-gutter) clamp(64px, 9vw, 142px);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .education-intro {
+  grid-template-columns: minmax(0, 1fr) fit-content(100%);
+  margin-bottom: clamp(24px, 4vw, 64px);
+}
+
+.studio-work-shell .education-intro h1 {
+  grid-column: auto;
+  transform: none;
+  font-family: var(--studio-title);
+}
+
+.studio-work-shell .education-resume-link {
+  max-width: 100%;
+}
+
+.studio-work-shell .education-degree {
+  border-radius: var(--portfolio-radius);
+}
+
+/* Project index and documentation */
+.studio-work-shell .work-index {
+  padding: 0 var(--studio-gutter) clamp(64px, 9vw, 142px);
+}
+
+.studio-work-shell .work-index-hero {
+  gap: clamp(20px, 4.5vw, 76px);
+  padding: clamp(64px, 8vw, 116px) 0 clamp(34px, 5vw, 80px);
+  border-bottom: 1px solid var(--flow-line);
+}
+
+.studio-work-shell .work-index :is(h1, h2, h3) {
+  font-family: var(--studio-title);
+  text-wrap: pretty;
+}
+
+.studio-work-shell .work-index h1 {
+  margin: 14px 0 22px;
+  font-size: clamp(52px, 8.2vw, 116px);
+  font-weight: 500;
+  line-height: .88;
+  letter-spacing: -.078em;
+  overflow-wrap: anywhere;
+}
+
+.studio-work-shell :is(.work-log-page, .work-record-detail) h1 {
+  font-size: clamp(39px, 7.1vw, 106px);
+}
+
+.studio-work-shell .work-index h2 {
+  font-weight: 530;
+  line-height: .98;
+}
+
+.studio-work-shell .work-eyebrow,
+.studio-work-shell :is(.work-record-meta, .work-log-record) dt {
+  color: var(--flow-accent);
+  letter-spacing: .09em;
+}
+
+.studio-work-shell .work-intro {
+  max-width: 55ch;
+}
+
+.studio-work-shell .work-action {
+  border-color: var(--flow-line);
+  border-radius: 100vmax;
+  color: var(--flow-ink);
+  min-height: 48px;
+  gap: 14px;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.studio-work-shell .work-action.primary {
+  border-color: var(--flow-accent);
+  background: var(--flow-accent);
+  color: var(--studio-base);
+}
+
+.studio-work-shell .work-action:is(:hover, :focus-visible) {
+  border-color: var(--flow-accent);
+  background: var(--studio-surface);
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .work-action.primary:is(:hover, :focus-visible) {
+  background: var(--flow-ink);
+  border-color: var(--flow-ink);
+  color: var(--studio-surface);
+}
+
+.studio-work-shell .work-log-banner {
+  margin-top: clamp(20px, 3vw, 40px);
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--flow-line);
+  border-radius: var(--portfolio-media-radius);
+  background: var(--studio-surface);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .work-log-banner > span {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .work-log-banner:hover {
+  border-color: var(--flow-accent);
+}
+
+.studio-work-shell .work-directory,
+.studio-work-shell .work-record-section {
+  padding-inline: 0;
+}
+
+.studio-work-shell .work-filters button {
+  border-color: var(--flow-line);
+  border-radius: 100vmax;
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .work-filters button:hover {
+  border-color: var(--flow-accent);
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .work-filters button[aria-pressed="true"] {
+  border-color: var(--flow-accent);
+  background: var(--flow-accent);
+  color: var(--studio-base);
+}
+
+.studio-work-shell .work-filters button span {
+  opacity: .8;
+}
+
+.studio-work-shell .work-project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 62px) clamp(22px, 3vw, 52px);
+}
+
+.studio-work-shell .work-index-project {
+  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 18px 14px;
+  min-width: 0;
+  padding: 0 0 27px;
+  border-top: 0;
+  border-bottom: 1px solid var(--flow-line);
+}
+
+.studio-work-shell .work-project-preview {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--flow-line);
+  border-radius: var(--portfolio-radius);
+  background: var(--studio-surface);
+  box-shadow: var(--portfolio-shadow);
+}
+
+.studio-work-shell .work-project-preview:hover {
+  border-color: var(--flow-accent);
+}
+
+.studio-work-shell .work-project-preview-document > .visual {
+  object-fit: contain;
+}
+
+.studio-work-shell .work-project-preview > span {
+  padding: 8px 11px;
+  border: 1px solid var(--flow-line);
+  border-radius: 100vmax;
+  background: var(--studio-surface);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .work-project-number {
+  grid-row: 2;
+  align-self: start;
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .work-project-copy {
+  grid-row: 2;
+  padding: 0;
+}
+
+.studio-work-shell .work-project-copy h3 {
+  margin: 10px 0 13px;
+  font-weight: 530;
+  overflow-wrap: anywhere;
+}
+
+.studio-work-shell .work-project-copy > p:not(.work-eyebrow) {
+  max-width: 62ch;
+  font-size: clamp(14px, 1.18vw, 17px);
+}
+
+.studio-work-shell .work-project-links {
+  row-gap: 14px;
+}
+
+.studio-work-shell .work-log-summary > span,
+.studio-work-shell .work-record-meta {
+  padding-inline: clamp(15px, 2.8vw, 36px);
+}
+
+.studio-work-shell :is(.work-log-summary, .work-log-record, .work-record-meta) {
+  border-radius: var(--portfolio-media-radius);
+  background: var(--studio-surface);
+}
+
+.studio-work-shell .work-record-detail > .work-action {
+  width: fit-content;
+  margin-inline: 0;
+}
+
+.studio-work-shell .work-record-section a {
+  color: var(--flow-accent);
+}
+
+/* The studio profile and professional experience */
+.studio-work-shell :is(.ao-studio-page, .about-page) {
+  padding: clamp(24px, 4.2vw, 68px) var(--studio-gutter) 72px;
+}
+
+.studio-work-shell .ao-studio-hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: stretch;
+  min-height: 0;
+  border: 1px solid var(--flow-line);
+  border-radius: var(--portfolio-radius);
+  background: var(--studio-surface);
+  box-shadow: var(--portfolio-shadow);
+}
+
+.studio-work-shell .ao-studio-hero-brand {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: #191735;
+}
+
+.studio-work-shell .ao-studio-hero-brand .hover-logo-video {
+  aspect-ratio: auto;
+  background: #191735;
+}
+
+.studio-work-shell .ao-studio-hero-brand img {
+  height: 100%;
+}
+
+.studio-work-shell .ao-studio-hero-copy {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(24px, 5vw, 76px) clamp(21px, 4vw, 68px);
+  background: linear-gradient(145deg, var(--studio-surface) 60%, var(--portfolio-wash));
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .ao-studio-hero-copy > p:first-child,
+.studio-work-shell .ao-studio-kicker {
+  color: var(--flow-accent);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.studio-work-shell .ao-studio-hero h1,
+.studio-work-shell :is(.ao-studio-story h2, .ao-studio-work h2, .about-headline, .about-section-heading h2) {
+  font-family: var(--studio-title);
+  font-weight: 540;
+  letter-spacing: -.065em;
+  text-wrap: pretty;
+}
+
+.studio-work-shell .ao-studio-hero h1 {
+  font-size: clamp(34px, 4.6vw, 68px);
+}
+
+.studio-work-shell .ao-studio-hero h1 em {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .ao-studio-intro {
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .ao-studio-link {
+  min-height: 44px;
+  align-items: center;
+  border-color: var(--flow-line);
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .ao-studio-story {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  padding: clamp(56px, 9vw, 138px) 0;
+}
+
+.studio-work-shell .ao-studio-details {
+  border-radius: var(--portfolio-media-radius);
+  background: var(--studio-surface);
+}
+
+.studio-work-shell .ao-studio-details > div {
+  min-height: 145px;
+}
+
+.studio-work-shell .ao-studio-details p {
+  margin-top: 18px;
+}
+
+.studio-work-shell .ao-studio-details span {
+  color: var(--flow-accent);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+.studio-work-shell .ao-studio-work {
+  padding: clamp(55px, 8vw, 132px) 0 0;
+}
+
+.studio-work-shell .ao-studio-work h2 {
+  margin-bottom: clamp(20px, 3vw, 42px);
+  font-size: clamp(36px, 6vw, 87px);
+  line-height: .98;
+}
+
+.studio-work-shell .ao-studio-work ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3.2vw, 45px);
+}
+
+.studio-work-shell .ao-studio-work li {
+  border: 0;
+  border-bottom: 1px solid var(--flow-line);
+}
+
+.studio-work-shell .ao-studio-work li a {
+  display: grid;
+  gap: 12px;
+  padding: 0 0 14px;
+}
+
+.ao-studio-case-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--flow-line);
+  border-radius: var(--portfolio-radius);
+  background: var(--studio-surface);
+}
+
+.ao-studio-case-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: transform .35s ease;
+}
+
+.studio-work-shell .ao-studio-work a:is(:hover, :focus-visible) img {
+  transform: scale(1.03);
+}
+
+.ao-studio-case-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+}
+
+.studio-work-shell .about-page .about-section {
+  min-height: 0;
+}
+
+.studio-work-shell .about-page .section-label,
+.studio-work-shell .about-role,
+.studio-work-shell .about-section-heading > p {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .about-layout {
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 95px);
+}
+
+.studio-work-shell .about-portrait {
+  border: 1px solid var(--flow-line);
+  border-radius: var(--portfolio-radius);
+  box-shadow: var(--portfolio-shadow);
+}
+
+.studio-work-shell .about-copy {
+  max-width: none;
+}
+
+.studio-work-shell .about-headline {
+  font-size: clamp(33px, 4.25vw, 64px);
+  line-height: 1;
+}
+
+.studio-work-shell .about-keyword {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .about-cta a {
+  background: var(--flow-accent);
+  color: var(--studio-base);
+  border-radius: 100vmax;
+}
+
+.studio-work-shell .about-section-heading,
+.studio-work-shell .about-foundation-grid {
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+}
+
+.studio-work-shell .about-experience-list > li {
+  grid-template-columns: 26px minmax(0, .85fr) minmax(0, 1.15fr) auto;
+  gap: clamp(12px, 2.3vw, 31px);
+}
+
+.studio-work-shell .about-experience-list > li > span,
+.studio-work-shell .about-capabilities dt {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .about-experience-impact li {
+  border-radius: 100vmax;
+  background: var(--portfolio-wash);
+}
+
+@media (max-width: 809px) {
+  .studio-work-shell .work-index-hero h1,
+  .studio-work-shell .ao-studio-hero h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .studio-work-shell .work-project-list,
+  .studio-work-shell :is(.work-index-hero, .ao-studio-hero, .ao-studio-story, .about-layout, .about-section-heading, .about-foundation-grid, .education-intro) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studio-work-shell .work-record-grid {
+    gap: 16px;
+  }
+
+  .studio-work-shell .ao-studio-hero-copy {
+    min-height: 0;
+  }
+
+  .studio-work-shell .about-portrait {
+    max-width: 460px;
+  }
+
+  .studio-work-shell .about-experience-list > li {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+
+  .studio-work-shell .about-experience-list > li > :not(span) {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 430px) {
+  .studio-work-shell .work-log-banner,
+  .studio-work-shell .about-cta {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+
+  .studio-work-shell .ao-studio-work ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ao-studio-case-image img {
+    transition: none;
+  }
+}

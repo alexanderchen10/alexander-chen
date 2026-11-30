@@ -1,0 +1,211 @@
+.studio-work-shell .project-presentation:is(.icff-page, .icff-hub-page) {
+  --project-gutter: var(--studio-gutter);
+  --project-section-space: clamp(38px, 6.5vw, 94px);
+  --project-heading-size: clamp(32px, 4.8vw, 64px);
+  padding: 0 0 clamp(48px, 7vw, 96px);
+  background: var(--studio-base);
+  color: var(--flow-ink);
+}
+
+.studio-work-shell .project-presentation:is(.icff-page, .icff-hub-page) > article {
+  width: min(100%, 1640px);
+  margin-inline: auto;
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border: 1px solid var(--flow-line);
+  border-radius: var(--portfolio-radius);
+  background: var(--studio-base);
+  box-shadow: var(--portfolio-shadow);
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero .project-presentation-hero-media {
+  min-height: clamp(360px, 49svh, 590px);
+  background: var(--studio-surface);
+}
+
+.studio-work-shell .icff-page .project-presentation-hero-media img {
+  object-fit: contain;
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero .project-presentation-hero-copy {
+  padding: clamp(28px, 4.8vw, 76px) var(--project-gutter);
+  background: linear-gradient(145deg, var(--studio-surface) 62%, var(--portfolio-wash));
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero-copy > h1 {
+  max-width: 18ch;
+  margin-top: clamp(12px, 1.65vw, 26px);
+  color: var(--flow-ink);
+  font-family: var(--studio-title);
+  font-size: clamp(36px, 4.55vw, 74px);
+  font-weight: 560;
+  line-height: .94;
+  letter-spacing: -.06em;
+  text-wrap: pretty;
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero-copy .case-study-back {
+  min-height: 44px;
+  margin: 0 0 clamp(10px, 2.5vw, 28px);
+  color: var(--flow-muted);
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero-copy .case-study-back:is(:hover, :focus-visible) {
+  color: var(--flow-ink);
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero-copy > .case-study-intro {
+  color: var(--flow-muted);
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.55;
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-eyebrow,
+.studio-work-shell .icff-page .project-presentation-meta dt,
+.studio-work-shell .icff-hub-page :is(.icff-hub-fact > p, .icff-hub-projects-heading > p) {
+  color: var(--flow-accent);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: .1em;
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-actions a:first-child {
+  border-color: var(--flow-accent);
+  border-radius: 100vmax;
+  background: var(--flow-accent);
+  color: var(--studio-base);
+  box-shadow: none;
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-actions a:first-child:hover {
+  border-color: var(--flow-ink);
+  background: var(--flow-ink);
+}
+
+.studio-work-shell :is(.icff-page, .icff-hub-page) :is(a, button):focus-visible {
+  outline: 2px solid var(--flow-accent);
+  outline-offset: 3px;
+}
+
+.studio-work-shell .icff-page .immersive-project-counter {
+  padding: 6px 8px;
+  border: 1px solid var(--flow-line);
+  background: var(--studio-base);
+  color: var(--flow-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-work-shell .icff-page .project-presentation-meta {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 0;
+  padding-block: clamp(22px, 3.5vw, 46px);
+  border-top: 0;
+  border-bottom-color: var(--flow-line);
+}
+
+.studio-work-shell .icff-page .project-presentation-meta dd {
+  color: var(--flow-ink);
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.45;
+}
+
+.studio-work-shell .icff-page .icff-gallery {
+  column-gap: clamp(13px, 1.65vw, 24px);
+}
+
+.studio-work-shell .icff-page .icff-gallery-item {
+  margin-bottom: clamp(14px, 2vw, 28px);
+}
+
+.studio-work-shell .icff-page .icff-gallery-landscapes {
+  gap: clamp(13px, 1.65vw, 24px);
+}
+
+.studio-work-shell .icff-page .icff-photo-frame {
+  border: 1px solid var(--flow-line);
+  background: var(--studio-surface);
+}
+
+.studio-work-shell .icff-page .icff-photo-frame:hover {
+  border-color: var(--flow-accent);
+}
+
+.studio-work-shell .icff-page .icff-gallery-item:hover img {
+  filter: none;
+}
+
+.studio-work-shell .icff-page .icff-lightbox {
+  background: color-mix(in srgb, var(--studio-base) 96%, transparent);
+}
+
+.studio-work-shell .icff-page .icff-lightbox button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--flow-line);
+  border-radius: 0;
+  background: var(--studio-surface);
+  color: var(--flow-ink);
+  box-shadow: none;
+}
+
+.studio-work-shell .icff-page .icff-lightbox button:hover {
+  color: var(--flow-accent);
+}
+
+/* Legacy festival collection layout. */
+.studio-work-shell .icff-hub-page .icff-hub-mobile-nav {
+  margin: 0;
+  padding: 12px var(--project-gutter);
+  border-bottom: 1px solid var(--flow-line);
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .icff-hub-page .icff-hub-mobile-nav a.active {
+  color: var(--flow-accent);
+}
+
+.studio-work-shell .icff-hub-page :is(.icff-hub-fact, .icff-hub-projects) {
+  border-top-color: var(--flow-line);
+}
+
+.studio-work-shell .icff-hub-page :is(.icff-hub-fact h2, .icff-hub-projects-heading h2, .project-copy h3) {
+  color: var(--flow-ink);
+  font-family: var(--studio-title);
+}
+
+.studio-work-shell .icff-hub-page :is(.icff-hub-fact div > p, .project-copy p, .project-copy-meta) {
+  color: var(--flow-muted);
+}
+
+.studio-work-shell .icff-hub-page .project-media {
+  border-radius: 0;
+  background-color: var(--studio-surface);
+}
+
+@media (max-width: 900px) {
+  .studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studio-work-shell :is(.icff-page, .icff-hub-page) .project-presentation-hero .project-presentation-hero-media {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .studio-work-shell .icff-page .project-presentation-meta {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-work-shell .icff-page .icff-gallery-item img,
+  .studio-work-shell .icff-page .icff-gallery-item:hover img {
+    transition: none;
+    transform: none;
+  }
+}

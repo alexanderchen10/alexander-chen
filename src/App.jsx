@@ -1,6 +1,7 @@
 import { commitPage, trackPlayground } from "./analytics";
 import { normalizeRoute } from "./analyticsRoutes";
 import { ProjectsPage, ProjectLogPage } from "./ProjectsPage";
+import { WordDropHeading } from "./WordDropHeading";
 import SkillsSelector from "./SkillsSelector";
 import GreetingAvatar from "./GreetingAvatar";
 import FlowDraftHome from "./FlowDraftHome";
@@ -3486,6 +3487,7 @@ function UtopiaVinylPage({ clock, navigate, project }) {
         id="utopia-overview"
         titleId="utopia-title"
         title="Utopia Vinyl"
+        animateTitle
         status="Ongoing"
         eyebrow="Product design · Independent commerce"
         description="I’m helping my father’s record collection find its next listeners."
@@ -3905,7 +3907,7 @@ function AboutPage({ clock, navigate }) {
           </div>
           <div className="about-copy reveal">
             <p className="about-role">{about.role}</p>
-            <h1 className="about-headline">{highlightedCopy(about.headline)}</h1>
+            <WordDropHeading className="about-headline">{highlightedCopy(about.headline)}</WordDropHeading>
             <div className="about-bio">
               {about.paragraphs.map((paragraph) => <p key={paragraph}>{highlightedCopy(paragraph)}</p>)}
             </div>
@@ -3978,7 +3980,7 @@ function AoStudioPage({ clock, navigate }) {
         </div>
         <div className="ao-studio-hero-copy">
           <p>independent creative production agency</p>
-          <h1>Creative work,<br />built with intention.</h1>
+          <WordDropHeading>Creative work,<br /><em>built with intention.</em></WordDropHeading>
           <p className="ao-studio-intro">AO Studio is my creative production agency, a home for thoughtful brand, content, and digital work. I shaped the identity and built the website in-house from the ground up.</p>
           <a className="ao-studio-link" href="https://aostudioinfo.com/" target="_blank" rel="noreferrer">
             Visit AO Studio <Arrow />
@@ -4009,8 +4011,8 @@ function AoStudioPage({ clock, navigate }) {
             return (
               <li key={slug}>
                 <a href={routeHref(route)} onClick={(event) => navigate(event, "/", route)}>
-                  <span>{project.title}</span>
-                  <Arrow />
+                  {(project.image || project.poster) && <div className="ao-studio-case-image"><img src={assetHref(project.image || project.poster)} alt="" loading="lazy" decoding="async" /></div>}
+                  <span className="ao-studio-case-title"><span>{project.title}</span><Arrow /></span>
                 </a>
               </li>
             );
@@ -4148,6 +4150,8 @@ export default function App() {
     ? photographySessions.find((album) => page === `playground/photography/${album.id}`)
     : null;
   const isPlayground = page.startsWith("playground");
+  const isStudioWork = Boolean(selectedProject) || ["work", "ao-studio", "about", "education"].includes(page) || page.startsWith("project-log");
+  const isEditorialPlayground = isPlayground && !["playground/alexs-life", "playground/alexs-life-hifi"].includes(page);
   const isIcffGallery = selectedProject?.slug === "icff-distillery-opening-night-2025";
   const isIcffHub = selectedProject?.slug === "icff-lavazza-inclucity" && selectedProject.caseStudyVariant !== "structured";
   const homeProgress = {
@@ -4184,8 +4188,8 @@ export default function App() {
   }, [page, route]);
 
   return (
-    <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}`}>
-      {!isPlayground && !selectedProject && <><div className="page-fade page-fade-top" /><div className="page-fade page-fade-bottom" /></>}
+    <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${isStudioWork ? " studio-work-shell" : ""}${isEditorialPlayground ? " portfolio-playground-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}`}>
+      {!isPlayground && !isStudioWork && <><div className="page-fade page-fade-top" /><div className="page-fade page-fade-bottom" /></>}
       {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} />}
       {page === "work" ? (
         <ProjectsPage Media={ProjectVisual} />

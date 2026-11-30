@@ -71,6 +71,10 @@
   color: var(--flow-ink);
 }
 
+.studio-flow .experience-skills-heading > button {
+  scroll-margin-block-start: calc(var(--portfolio-header-height, 72px) + 12px);
+}
+
 .studio-flow .home-experience-stack :is(.home-experience-side h3, .home-experience-content h4) {
   font-weight: 550;
 }

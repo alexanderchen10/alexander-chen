@@ -133,7 +133,7 @@
   line-height: 1.25;
 }
 .project-presentation .project-presentation-hero-media:has(> .utopia-hero-media) > .immersive-project-counter { display: none; }
-.project-presentation .project-presentation-hero-copy > h1 {
+.project-presentation .project-presentation-hero-copy h1 {
   max-width: 100%;
   margin: 25px 0 0;
   color: #fff;
@@ -353,7 +353,7 @@
   .project-presentation .project-presentation-hero { grid-template-columns: 1fr; min-height: 0; }
   .project-presentation .project-presentation-hero .project-presentation-hero-media { min-height: 0; height: clamp(220px, 34vw, 360px); }
   .project-presentation .project-presentation-hero .project-presentation-hero-copy { min-height: 0; }
-  .project-presentation .project-presentation-hero-copy > h1 { max-width: 22ch; }
+  .project-presentation .project-presentation-hero-copy h1 { max-width: 22ch; }
 }
 @media (max-width: 809px) {
   .main-content.project-presentation {
@@ -367,7 +367,7 @@
   .project-presentation .project-presentation-hero .project-presentation-hero-media:has(> .utopia-hero-media) { height: clamp(280px, 62vw, 400px); }
   .project-presentation .project-presentation-hero .project-presentation-hero-copy { padding: 30px 24px 36px; }
   .project-presentation .project-presentation-hero-copy .case-study-back { margin-bottom: 26px; }
-  .project-presentation .project-presentation-hero-copy > h1 { margin-top: 22px; font-size: clamp(36px, 9vw, 60px); line-height: 1.04; letter-spacing: -.05em; }
+  .project-presentation .project-presentation-hero-copy h1 { margin-top: 22px; font-size: clamp(36px, 9vw, 60px); line-height: 1.04; letter-spacing: -.05em; }
   .project-presentation .project-presentation-hero-copy > .case-study-intro { font-size: 16px; }
   .project-presentation .project-presentation-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-presentation .project-presentation-hero-media > .utopia-hero-media { gap: 10px; padding: 20px 24px; }

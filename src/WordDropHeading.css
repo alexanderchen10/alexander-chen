@@ -1,0 +1,51 @@
+.word-drop-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(12px, 2vw, 28px);
+  min-inline-size: 0;
+}
+
+.word-drop-heading > :first-child {
+  min-inline-size: 0;
+}
+
+.word-drop-token {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.word-drop-replay {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding-inline: 11px;
+  border: 1px solid var(--flow-line);
+  border-radius: 100vmax;
+  background: var(--studio-surface);
+  color: var(--flow-accent);
+  font: 500 12px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.word-drop-replay > span {
+  font: 17px/1 system-ui, sans-serif;
+}
+
+.word-drop-replay:is(:hover, :focus-visible) {
+  border-color: currentColor;
+}
+
+.word-drop-replay:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-drop-replay {
+    display: none;
+  }
+}

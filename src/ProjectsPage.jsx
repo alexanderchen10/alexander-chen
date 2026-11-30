@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { workProjects } from "./data";
+import { WordDropHeading } from "./WordDropHeading";
 import "./ProjectsPage.css";
 
 const href = (route) => `${import.meta.env.BASE_URL}#${route}`;
@@ -18,19 +19,19 @@ export function ProjectsPage({ Media }) {
   const shown = projects.filter(p => filter === "All" || (filter === "Ongoing" ? ongoing(p) : !ongoing(p)));
   return <main className="work-index main-content" id="work">
     <header className="work-index-hero">
-      <div><p className="work-eyebrow">Project index / 2026</p><h1>Projects</h1><p className="work-intro">Digital products, creative systems, and the thinking behind the work.</p></div>
+      <div><p className="work-eyebrow">Project index / 2026</p><WordDropHeading>Projects</WordDropHeading><p className="work-intro">Digital products, creative systems, and the thinking behind the work.</p></div>
       <div className="work-hero-actions"><a className="work-action primary" href={href("project-log")}>Open project log <span>↗</span></a><button className="work-action" onClick={() => scroll("project-directory")}>Browse projects <span>↓</span></button></div>
     </header>
-    <a className="work-log-banner" href={href("project-log")}><div><strong>Project &amp; Documentation Log</strong><span>Design decisions · evidence · documented updates</span></div><span>Open log ↗</span></a>
     <section className="work-directory" id="project-directory" aria-labelledby="directory-title">
       <div className="work-directory-heading"><div><p className="work-eyebrow">01 / Selected work</p><h2 id="directory-title">Project index</h2></div><span aria-live="polite">{shown.length} {shown.length === 1 ? "project" : "projects"}</span></div>
       <div className="work-filters" aria-label="Filter projects">{["All","Ongoing","Completed"].map(f => <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}<span>{projects.filter(p => f === "All" || (f === "Ongoing" ? ongoing(p) : !ongoing(p))).length}</span></button>)}</div>
       <div className="work-project-list">{shown.map((p) => <article className="work-index-project" key={p.slug}>
         <span className="work-project-number">{String(projects.indexOf(p)+1).padStart(2,"0")}</span>
-        <a className="work-project-preview" href={href(`project/${p.slug}`)} aria-label={`Open ${p.title} case study`}><Media project={p} surface="card" /><span>View project ↗</span></a>
+        <a className={`work-project-preview${p.slug === "gta-imaging" ? " work-project-preview-document" : ""}`} href={href(`project/${p.slug}`)} aria-label={`Open ${p.title} case study`}><Media project={p} surface="card" /><span>View project ↗</span></a>
         <div className="work-project-copy"><p className="work-eyebrow">{ongoing(p) ? "Ongoing" : "Completed"} / {p.organization || "Independent project"}</p><h3><a href={href(`project/${p.slug}`)}>{p.title}</a></h3><p>{p.homeDescription || p.description}</p><span className="work-project-role">{p.role}</span><div className="work-project-links"><a href={href(`project/${p.slug}`)}>Open project ↗</a>{p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer">Visit live site ↗</a>}<a href={href(`project-log/${p.slug}`)}>Project record ↗</a></div></div>
       </article>)}</div>
     </section>
+    <a className="work-log-banner" href={href("project-log")}><div><strong>Project &amp; Documentation Log</strong><span>Design decisions · evidence · documented updates</span></div><span>Open log ↗</span></a>
   </main>;
 }
 
