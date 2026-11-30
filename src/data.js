@@ -279,6 +279,11 @@ const icffSubprojects = [
     image: "/projects/work/icff/dsc01934.jpg",
     imageAlt: "Four women together at the ICFF Lavazza IncluCity Festival opening night",
     aspect: "1.5 / 1",
+    meta: [
+      { label: "Team", value: "ICFF creative and production team" },
+      { label: "Focus", value: "Editorial portraits · Candid festival storytelling" },
+      { label: "Location", value: "Toronto, Canada" },
+    ],
     gallery: icffGallery,
   },
   {
@@ -296,6 +301,11 @@ const icffSubprojects = [
       "Balanced celebrity-focused coverage with the atmosphere and guest experience surrounding the event.",
     ],
     visual: "icff-isabella",
+    workHero: {
+      src: "/projects/playground/photography/isabella-rossellini/dsc02312.jpg",
+      alt: "The Hearn prepared for an ICFF Lavazza celebrity evening",
+    },
+    galleryRoute: "project/icff-lavazza-inclucity/icff-isabella-rossellini/1",
     coverEyebrow: "Closing Gala · The Hearn",
     coverTitle: "Isabella Rossellini",
     coverMetric: "July 26, 2024",
@@ -318,6 +328,7 @@ const icffSubprojects = [
       "Worked across a fast-moving event environment while maintaining a consistent editorial look.",
     ],
     visual: "icff-giancarlo",
+    galleryRoute: "project/icff-lavazza-inclucity/icff-giancarlo-esposito/1",
     coverEyebrow: "On the Couch With… · Toronto",
     coverTitle: "Giancarlo Esposito",
     coverMetric: "November 29, 2024",
@@ -329,6 +340,14 @@ const icffSubprojects = [
 
 export const aoStudioClientProjectSlugs = ["corcoran-oakville-grand-opening", "icff-lavazza-inclucity", "123dentist", "veerah"];
 export const aoStudioProjectSlugs = [...aoStudioClientProjectSlugs, "chennyvisuals"];
+
+export const aoStudioCaseBrands = {
+  "corcoran-oakville-grand-opening": { logo: "/brands/corcoran-transparent.png", color: "#ac91aa" },
+  "icff-lavazza-inclucity": { logo: "/brands/icff.webp", color: "#a78bdc" },
+  "123dentist": { logo: "/brands/123dentist.svg", color: "#85bace" },
+  veerah: { logo: "/brands/veerah-transparent.png", color: "#c58fa9" },
+  chennyvisuals: { name: "chennyvisuals", color: "#d6a2c0" },
+};
 
 export const aoStudioClients = [
   { name: "Corcoran Horizon Realty", industry: "Real estate brokerage", project: "corcoran-oakville-grand-opening" },
@@ -584,6 +603,7 @@ export const workProjects = [
         "period": "2026",
         "image": "/projects/work/corcoran/pickleball/grand-river-rapids-poster.png",
         "bannerVideo": "/projects/work/corcoran/pickleball/grand-river-rapids-reel.m4v",
+        "workHero": { "fit": "contain" },
         "imageAlt": "Grand River Rapids pickleball player at the CNPL Playoff Championships",
         "coverEyebrow": "Corcoran Horizon Realty · Sponsor activation",
         "aspect": "16 / 9",
@@ -1750,6 +1770,7 @@ export const workProjects = [
     bannerVideo: "/projects/work/chennyvisuals/client-work-banner-preview.mp4",
     poster: "/projects/work/chennyvisuals/client-work-banner-poster.webp",
     bannerFit: "contain",
+    workHero: { fit: "contain" },
     showInWork: false,
     title: "chennyvisuals",
     description: "Photography, video, and graphic-design work across 38 client assets, including coverage for the ICFF Lavazza IncluCity Festival.",
@@ -1771,6 +1792,7 @@ export const workProjects = [
           bannerVideo: "/projects/work/chennyvisuals/client-work-banner-preview.mp4",
           bannerPoster: "/projects/work/chennyvisuals/client-work-banner-poster.webp",
           bannerFit: "contain",
+          workHero: { fit: "contain" },
           description: "I led projects end to end, delivering 38 video, photography, and graphic-design assets across multiple industries.",
           workIntro: "Projects moved from discovery and creative direction through production, editing, and revision across photography, video, and graphic design.",
           impact: "Delivered 38 client assets across multiple formats and industries.",
@@ -1953,6 +1975,7 @@ export const workProjects = [
     coverEyebrow: "AO Studio · Editorial brand storytelling",
     backLink: { route: "ao-studio", label: "AO Studio" },
     image: "/projects/work/veerah/veerah-13.webp",
+    workHero: { fit: "contain", position: "50% 38%" },
     imageAlt: "Laura Huang smiling beneath a clear umbrella during the VEERAH editorial shoot",
     aspect: "534 / 799",
     sourceUrl: "https://www.veerah.com/blogs/women-empowerment/warrior-to-watch-laura-huang",

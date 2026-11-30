@@ -4208,7 +4208,8 @@ export default function App() {
   const recordSlug = isProjectLog ? page.split("/")[1] : undefined;
   const selectedRecord = recordSlug ? projectLogRecords.find(project => project.slug === recordSlug) : undefined;
   const portfolioProject = selectedProject || selectedRecord;
-  const isWorkCase = Boolean(portfolioProject && collectionForProject(portfolioProject).route === WORK_EXPERIENCE_ROUTE);
+  const caseCollection = portfolioProject && collectionForProject(portfolioProject);
+  const usesEditorialCase = caseCollection?.route === WORK_EXPERIENCE_ROUTE || caseCollection?.route === "ao-studio";
   const isStudioWork = Boolean(selectedProject) || ["ao-studio", AO_STUDIO_CLIENTS_ROUTE, "about", "education", WORK_EXPERIENCE_ROUTE].includes(page) || isProjectLog;
   const isEditorialPlayground = isPlayground && !["playground/alexs-life", "playground/alexs-life-hifi"].includes(page);
   const isIcffGallery = selectedProject?.slug === "icff-distillery-opening-night-2025";
@@ -4218,16 +4219,16 @@ export default function App() {
     experience: { label: "Professional experience", containerId: "experience", sections: about.experience.map((item,index)=>({id:`experience-role-${index}`,label:item.organization})) },
     "home-education": { label: "Education section", containerId: "home-education", sections: [{id:"home-education",label:"Education"}] },
   };
-  const projectProgress = !isPlayground && !isWorkCase ? projectProgressFor(selectedProject, selectedDetail) || (page === "home" ? homeProgress[homeSection] : page === "education" ? { label: "Education page", sections: [{id:"education-degree-title",label:"Degree"},{id:"education-beyond-title",label:"Credentials"}] } : null) : null;
+  const projectProgress = !isPlayground && !usesEditorialCase ? projectProgressFor(selectedProject, selectedDetail) || (page === "home" ? homeProgress[homeSection] : page === "education" ? { label: "Education page", sections: [{id:"education-degree-title",label:"Degree"},{id:"education-beyond-title",label:"Credentials"}] } : null) : null;
   const usesTopbar = !isPlayground;
 
   useEffect(() => {
-    if (!isWorkCase) return;
+    if (!usesEditorialCase) return;
     const update = () => setWorkCaseScrolled(window.scrollY > 24);
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, [isWorkCase]);
+  }, [usesEditorialCase]);
 
   useEffect(() => {
     document.documentElement.classList.add("js");
@@ -4255,11 +4256,11 @@ export default function App() {
   }, [page, route]);
 
   return (
-    <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${isStudioWork ? " studio-work-shell" : ""}${isEditorialPlayground ? " portfolio-playground-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}${isWorkCase ? ` work-case-shell${workCaseScrolled ? " work-case-scrolled" : ""}` : ""}`}>
+    <div className={`site-shell${page === "home" ? " flow-draft-shell studio-flow-shell" : ""}${isStudioWork ? " studio-work-shell" : ""}${isEditorialPlayground ? " portfolio-playground-shell" : ""}${usesTopbar ? " topbar-shell" : ""}${projectProgress ? " project-progress-shell" : ""}${usesEditorialCase ? ` work-case-shell${workCaseScrolled ? " work-case-scrolled" : ""}` : ""}`}>
       {!isPlayground && !isStudioWork && <><div className="page-fade page-fade-top" /><div className="page-fade page-fade-bottom" /></>}
-      {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} project={portfolioProject} workCase={isWorkCase} />}
-      {isWorkCase ? (
-        <WorkCaseStudyPage key={page} project={portfolioProject} detail={selectedDetail} record={Boolean(selectedRecord)} href={routeHref} detailRoute={projectDetailRoute} />
+      {!isPlayground && <Sidebar page={page} route={route} homeSection={homeSection} navigate={navigate} projectProgress={projectProgress} project={portfolioProject} workCase={usesEditorialCase} />}
+      {usesEditorialCase ? (
+        <WorkCaseStudyPage key={page} project={portfolioProject} collection={caseCollection} detail={selectedDetail} record={Boolean(selectedRecord)} href={routeHref} detailRoute={projectDetailRoute} />
       ) : isProjectLog || page === WORK_EXPERIENCE_ROUTE ? (
         <ProjectLogPage key={page} slug={recordSlug} experience={page === WORK_EXPERIENCE_ROUTE} />
       ) : page === "education" ? (
