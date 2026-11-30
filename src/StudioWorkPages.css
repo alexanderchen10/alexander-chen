@@ -336,6 +336,169 @@
   color: var(--flow-accent);
 }
 
+.ao-studio-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: clamp(18px, 3vw, 42px);
+}
+
+.ao-studio-hero-links .ao-studio-link {
+  margin-top: 0;
+}
+
+.studio-work-shell .ao-clients-page {
+  width: min(100%, 1420px);
+  max-width: none;
+  margin-inline: auto;
+  padding: clamp(26px, 5vw, 76px) var(--studio-gutter) clamp(48px, 8vw, 110px);
+  color: var(--flow-ink);
+}
+
+.ao-clients-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(136px, 21%);
+  align-items: end;
+  gap: clamp(20px, 5vw, 68px);
+  margin-block-end: clamp(34px, 6vw, 92px);
+}
+
+.ao-clients-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--flow-accent);
+}
+
+.ao-clients-header h1 {
+  margin: clamp(14px, 2.4vw, 32px) 0 0;
+  font: 540 clamp(40px, 6.7vw, 100px)/.98 var(--studio-title);
+  letter-spacing: -.065em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.ao-clients-header h1 em {
+  font-style: normal;
+  color: var(--flow-accent);
+}
+
+.ao-clients-mark {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 2.45 / 1;
+  place-items: center;
+  border-radius: var(--portfolio-media-radius);
+  background: #191735;
+}
+
+.ao-clients-mark img {
+  width: 72%;
+  height: auto;
+}
+
+.ao-clients-columns,
+.ao-clients-directory > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .68fr);
+  gap: 12px clamp(20px, 4vw, 56px);
+}
+
+.ao-clients-columns {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--flow-ink);
+  color: var(--flow-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+
+.ao-clients-directory {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ao-clients-directory > li {
+  align-items: baseline;
+  min-height: 76px;
+  padding-block: clamp(17px, 2vw, 29px);
+  border-bottom: 1px solid var(--flow-line);
+  overflow-wrap: anywhere;
+}
+
+.ao-clients-directory h2 {
+  margin: 0;
+  font: 570 clamp(19px, 2.2vw, 32px)/1.08 var(--studio-title);
+  letter-spacing: -.037em;
+  text-wrap: pretty;
+}
+
+.ao-clients-directory p {
+  margin: 0;
+  color: var(--flow-muted);
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.5;
+}
+
+.ao-client-links {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.ao-client-links a {
+  color: var(--flow-accent);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: var(--flow-line);
+  text-underline-offset: .25em;
+}
+
+.ao-clients-page a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.ao-clients-page a:focus-visible {
+  outline: 2px solid var(--flow-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .ao-clients-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .ao-clients-header h1 {
+    text-wrap: pretty;
+  }
+
+  .ao-clients-mark,
+  .ao-clients-columns,
+  .ao-client-links:empty {
+    display: none;
+  }
+
+  .ao-clients-directory {
+    border-top: 1px solid var(--flow-ink);
+  }
+
+  .ao-clients-directory > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .ao-client-links {
+    margin-block-start: 4px;
+  }
+}
+
 .studio-work-shell .ao-studio-story {
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   padding: clamp(56px, 9vw, 138px) 0;

@@ -1,5 +1,5 @@
 import { workProjects } from './data.js';
-import { PROJECT_CATALOGUE_ROUTE, WORK_EXPERIENCE_ROUTE } from './portfolioCatalogue.js';
+import { AO_STUDIO_CLIENTS_ROUTE, PROJECT_CATALOGUE_ROUTE, WORK_EXPERIENCE_ROUTE } from './portfolioCatalogue.js';
 
 export const ORIGIN = 'https://alexanderchenworks.com';
 export const HOME_SECTIONS = [
@@ -20,6 +20,7 @@ add(WORK_EXPERIENCE_ROUTE, 'Work Experience', 'work_experience');
 add('about', 'About', 'about');
 add('education', 'Education', 'education');
 add('ao-studio', 'AO Studio', 'studio');
+add(AO_STUDIO_CLIENTS_ROUTE, 'Clients & Collaborations — AO Studio', 'studio_clients');
 add('playground', 'Playground', 'playground');
 add('playground/photography', 'My Art — Photography', 'photography');
 add('playground/design', 'My Design', 'design');

@@ -330,6 +330,37 @@ const icffSubprojects = [
 export const aoStudioClientProjectSlugs = ["corcoran-oakville-grand-opening", "icff-lavazza-inclucity", "123dentist", "veerah"];
 export const aoStudioProjectSlugs = [...aoStudioClientProjectSlugs, "chennyvisuals"];
 
+export const aoStudioClients = [
+  { name: "Corcoran Horizon Realty", industry: "Real estate brokerage", project: "corcoran-oakville-grand-opening" },
+  { name: "Pender & Howe", industry: "Executive search and recruitment" },
+  { name: "Italian Trade Agency", industry: "International trade and business development" },
+  { name: "Flippa × Google", industry: "Technology and entrepreneurship" },
+  { name: "CAM Accelerator", industry: "Startup acceleration and entrepreneurship" },
+  {
+    name: "SASE Company",
+    industry: "Concrete preparation and polishing equipment manufacturing",
+    website: { href: "https://sasecompany.com/", label: "sasecompany.com" },
+  },
+  {
+    name: "VEERAH",
+    industry: "Fashion and vegan footwear",
+    project: "veerah",
+    website: { href: "https://www.veerah.com/", label: "VEERAH Designer Vegan Shoes" },
+  },
+  { name: "Italian Contemporary Film Festival (ICFF)", industry: "Film and cultural festivals", project: "icff-lavazza-inclucity" },
+  { name: "Canadian Society for Aesthetic Plastic Surgery (CSAPS)", industry: "Healthcare and professional associations" },
+  { name: "Toronto Carnival Run", industry: "Running events and community fitness" },
+  { name: "Grand River Rapids", industry: "Competitive pickleball", project: "corcoran-grand-river-rapids" },
+  { name: "Culture Studios", industry: "Creative studio and media production" },
+  { name: "Sculpt Haus", industry: "Fitness and wellness" },
+  {
+    name: "Pure Muscle + Fitness",
+    industry: "Gym, bodybuilding, and strength training",
+    website: { href: "https://www.puremuscleandfitness.com/", label: "Elite Bodybuilding Gym in Burlington" },
+  },
+  { name: "123Dentist", industry: "Dental healthcare and dental practice network", project: "123dentist" },
+];
+
 // Verified against the signed-in Sales & Traffic and Orders dashboards.
 // Current valid order totals include awaiting payment. Paid and traffic metrics
 // use the dashboard's rolling 30-day window, separate from weekly Progress.

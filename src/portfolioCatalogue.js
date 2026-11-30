@@ -2,6 +2,7 @@ import { about, aoStudioProjectSlugs, workProjects } from "./data.js";
 
 export const PROJECT_CATALOGUE_ROUTE = "project-log";
 export const WORK_EXPERIENCE_ROUTE = "work-experience";
+export const AO_STUDIO_CLIENTS_ROUTE = "ao-studio/clients";
 
 export const projectLogRecords = workProjects
   .filter(project => !project.parentSlug)

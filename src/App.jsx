@@ -1,14 +1,14 @@
 import { commitPage, trackPlayground } from "./analytics";
 import { canonicalRoute, normalizeRoute } from "./analyticsRoutes";
 import { ProjectLogPage } from "./ProjectsPage";
-import { collectionForProject, PROJECT_CATALOGUE_ROUTE, projectLogRecords, WORK_EXPERIENCE_ROUTE } from "./portfolioCatalogue";
+import { AO_STUDIO_CLIENTS_ROUTE, collectionForProject, PROJECT_CATALOGUE_ROUTE, projectLogRecords, WORK_EXPERIENCE_ROUTE } from "./portfolioCatalogue";
 import { WordDropHeading } from "./WordDropHeading";
 import SkillsSelector from "./SkillsSelector";
 import GreetingAvatar from "./GreetingAvatar";
 import FlowDraftHome from "./FlowDraftHome";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { about, aoStudioClientProjectSlugs, aoStudioProjectSlugs, playgroundItems, profile, utopiaMetrics, utopiaLifetimeTotals, workProjects } from "./data";
+import { about, aoStudioClientProjectSlugs, aoStudioClients, aoStudioProjectSlugs, playgroundItems, profile, utopiaMetrics, utopiaLifetimeTotals, workProjects } from "./data";
 import AlexLifeGame from "./AlexLifeGame";
 import GtaEmailCaseStudy from "./GtaEmailCaseStudy";
 import YouTubeBanner from "./YouTubeBanner";
@@ -56,7 +56,7 @@ const pageFromRoute = (route) => {
   if (route === WORK_EXPERIENCE_ROUTE || route === PROJECT_CATALOGUE_ROUTE || route.startsWith(`${PROJECT_CATALOGUE_ROUTE}/`)) return route;
   if (route === "about") return "about";
   if (route === "education") return "education";
-  if (route === "ao-studio") return "ao-studio";
+  if (route === "ao-studio" || route === AO_STUDIO_CLIENTS_ROUTE) return route;
   if (route === "playground") return "playground";
   if (route === "playground/photography") return "playground/photography";
   if (route.startsWith("playground/photography/")) return route;
@@ -4002,9 +4002,10 @@ function AoStudioPage({ clock, navigate }) {
           <p>independent creative production agency</p>
           <WordDropHeading>Creative work,<br /><em>built with intention.</em></WordDropHeading>
           <p className="ao-studio-intro">AO Studio is my creative production agency, a home for thoughtful brand, content, and digital work. I shaped the identity and built the website in-house from the ground up.</p>
-          <a className="ao-studio-link" href="https://aostudioinfo.com/" target="_blank" rel="noreferrer">
-            Visit AO Studio <Arrow />
-          </a>
+          <div className="ao-studio-hero-links">
+            <a className="ao-studio-link" href={routeHref(AO_STUDIO_CLIENTS_ROUTE)}>Clients &amp; collaborations <Arrow /></a>
+            <a className="ao-studio-link" href="https://aostudioinfo.com/" target="_blank" rel="noreferrer">Visit AO Studio <Arrow /></a>
+          </div>
         </div>
       </section>
 
@@ -4043,6 +4044,38 @@ function AoStudioPage({ clock, navigate }) {
       <div className="ao-studio-signoff reveal" aria-label="AO Studio">
         <img src={assetHref("/projects/ao-studio/ao-studio-app-icon.png")} alt="AO Studio app icon" />
       </div>
+      <MobileFooter clock={clock} />
+    </main>
+  );
+}
+
+function AoStudioClientsPage({ clock }) {
+  return (
+    <main className="main-content ao-clients-page" aria-labelledby="ao-clients-title">
+      <header className="ao-clients-header">
+        <div>
+          <nav className="ao-clients-breadcrumb" aria-label="Breadcrumb">
+            <a href={routeHref("ao-studio")}><span aria-hidden="true">←</span> AO Studio</a>
+          </nav>
+          <WordDropHeading id="ao-clients-title" replay={false}>Clients &amp; <em>collaborations</em></WordDropHeading>
+        </div>
+        <div className="ao-clients-mark" aria-hidden="true">
+          <img src={assetHref("/projects/ao-studio/ao-studio-wordmark-dark.png")} alt="" />
+        </div>
+      </header>
+      <div className="ao-clients-columns" aria-hidden="true"><span>Organization</span><span>Industry</span><span>Links</span></div>
+      <ul className="ao-clients-directory" role="list">
+        {aoStudioClients.map(({ name, industry, project, website }) => (
+          <li key={name}>
+            <h2>{name}</h2>
+            <p>{industry}</p>
+            <div className="ao-client-links">
+              {project && <a href={routeHref(`project/${project}`)} aria-label={`${name} case study`}>Case study <Arrow /></a>}
+              {website && <a href={website.href} target="_blank" rel="noreferrer">{website.label} <Arrow /></a>}
+            </div>
+          </li>
+        ))}
+      </ul>
       <MobileFooter clock={clock} />
     </main>
   );
@@ -4173,7 +4206,7 @@ export default function App() {
   const isProjectLog = page === PROJECT_CATALOGUE_ROUTE || page.startsWith(`${PROJECT_CATALOGUE_ROUTE}/`);
   const recordSlug = isProjectLog ? page.split("/")[1] : undefined;
   const selectedRecord = recordSlug ? projectLogRecords.find(project => project.slug === recordSlug) : undefined;
-  const isStudioWork = Boolean(selectedProject) || ["ao-studio", "about", "education", WORK_EXPERIENCE_ROUTE].includes(page) || isProjectLog;
+  const isStudioWork = Boolean(selectedProject) || ["ao-studio", AO_STUDIO_CLIENTS_ROUTE, "about", "education", WORK_EXPERIENCE_ROUTE].includes(page) || isProjectLog;
   const isEditorialPlayground = isPlayground && !["playground/alexs-life", "playground/alexs-life-hifi"].includes(page);
   const isIcffGallery = selectedProject?.slug === "icff-distillery-opening-night-2025";
   const isIcffHub = selectedProject?.slug === "icff-lavazza-inclucity" && selectedProject.caseStudyVariant !== "structured";
@@ -4222,6 +4255,8 @@ export default function App() {
         <AboutPage clock={clock} navigate={navigate} />
       ) : page === "ao-studio" ? (
         <AoStudioPage clock={clock} navigate={navigate} />
+      ) : page === AO_STUDIO_CLIENTS_ROUTE ? (
+        <AoStudioClientsPage clock={clock} />
       ) : page === "playground/photography" ? (
         <PhotographyPage clock={clock} navigate={navigate} />
       ) : selectedPhotographyAlbum ? (
