@@ -1,6 +1,14 @@
 import { beforeEmail, afterEmail } from './GtaEmailPreviews';
 import './GtaEmailCaseStudy.css';
 
+const afterEmailPreview = afterEmail.replace('</head>', `
+  <style>
+    @media (max-width: 420px) {
+      #text-text-section-0 .section-text-area > h2 { font-size: 16vw !important; }
+    }
+  </style>
+</head>`);
+
 const reports = [
   'https://app.constantcontact.com/pages/campaigns/email-reporting/activity/abaf58aa-d0a0-4ce8-b5da-06f318614855',
   'https://shallot-puma-wrsj.squarespace.com/config/marketing/campaigns/sent/6ad6225dd56a842efdf4d64b',
@@ -36,7 +44,7 @@ function EmailPreview({ index }) {
       </figcaption>
       <iframe
         title={`${label} full email — scroll to explore`}
-        srcDoc={index ? afterEmail : beforeEmail}
+        srcDoc={index ? afterEmailPreview : beforeEmail}
         sandbox="allow-same-origin"
         referrerPolicy="no-referrer"
         loading="lazy"
