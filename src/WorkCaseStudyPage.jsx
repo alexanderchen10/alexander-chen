@@ -23,6 +23,7 @@ function projectCover(project, entry, studioCase) {
     contain: hero?.fit ? hero.fit === "contain" : detailSrc
       ? !entry.bannerPoster && (entry.coverFit === "contain" || Boolean(entry.prototypeGallery || entry.storyboardItems))
       : project.slug === "gta-imaging",
+    containOnPortrait: hero?.fit === "contain-portrait",
     position: hero?.position,
     brand: !src ? projectBrand || (studioCase ? aoStudioCaseBrands[family] : undefined) : undefined,
   };
@@ -32,6 +33,7 @@ export function WorkCaseHero({ id = "work-case-overview", titleId = "work-case-t
   const className = [
     "work-case-hero",
     cover.contain && "work-case-hero-contain",
+    cover.containOnPortrait && "work-case-hero-contain-portrait",
     cover.brand && "work-case-hero-logo",
     cover.brand?.dark && "work-case-hero-logo-dark",
   ].filter(Boolean).join(" ");
@@ -39,7 +41,7 @@ export function WorkCaseHero({ id = "work-case-overview", titleId = "work-case-t
 
   return <header id={id} className={className} style={style}>
     {cover.src && <>
-      {cover.contain && <img className="work-case-hero-backing" src={asset(cover.src)} alt="" aria-hidden="true" />}
+      {(cover.contain || cover.containOnPortrait) && <img className="work-case-hero-backing" src={asset(cover.src)} alt="" aria-hidden="true" />}
       <img className="work-case-hero-image" src={asset(cover.src)} alt={cover.alt} fetchPriority="high" />
     </>}
     {cover.brand && <div className="work-case-brand-art" aria-hidden="true">

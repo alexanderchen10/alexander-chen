@@ -80,6 +80,23 @@
   object-fit: contain;
 }
 
+.work-case-hero-contain-portrait .work-case-hero-backing {
+  display: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .work-case-hero-contain-portrait .work-case-hero-image {
+    inset: calc(var(--portfolio-header-height, 72px) + 16px) var(--work-case-gutter) auto;
+    width: calc(100% - 2 * var(--work-case-gutter));
+    height: min(48svh, 560px);
+    object-fit: contain;
+  }
+
+  .work-case-hero-contain-portrait .work-case-hero-backing {
+    display: block;
+  }
+}
+
 .work-case-hero::after {
   position: absolute;
   z-index: -1;

@@ -728,6 +728,10 @@ export const workProjects = [
   },
   {
     slug: "tt-supermarket",
+    workHero: {
+      fit: "contain-portrait",
+      alt: "Three T&T campaign panels showing a rice roll, the mascot, and a presenter holding a doughnut",
+    },
     bannerFit: "contain",
     bannerAspect: "27 / 16",
     poster: "/projects/work/tt-supermarket/tt-three-panel-banner-poster.webp",
